@@ -28,7 +28,7 @@ Estos son los detalles la VM grafica llamada g05-grafica y a continuación se mo
 lsblk
 df -h
 cat /etc/fstab
-date
+
 ```
 En esta imagen mostramos el particionado manual de la maquina grafica (aclaramos que se ve así porque lastimosamente perdimos la imagen que había antes del recuadro emergente) 
 
