@@ -125,8 +125,8 @@ Finalización de la instalación de herramientas y después se ejecuta los coman
 
 ![Finalización de instalación de herramientas](<sprint-1/sprint-1/img/fedora/Consola_finalizacion_DeInstalizacion_herramientas.jpeg>)
 
-En esta parte se certifico al final con "which make rsync curl git wget" la ruta donde se instalaron las herramientas sin arrojar ningun error .
-
+Se realizo la ejecución del comando --version en las 2 siguientes imágenes concatenado con el comando date
+ 
 ![comando --version](<sprint-1/sprint-1/img/fedora/comando_version_1.png>)
 
 ![comando --version2](<sprint-1/sprint-1/img/fedora/comando_version_2.png>)
