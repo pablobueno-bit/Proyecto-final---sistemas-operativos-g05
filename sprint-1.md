@@ -110,6 +110,8 @@ Aclaración: se concatenaron los anteriores comandos en una sola linea como se i
 
 comando de instalación de herramientas de consola:
 sudo dnf install -y make rsync curl git wget
+
+comando usado al final: --version
 ```
 Empezamos con el editor manual de particiones del installardor de fedora server, aquí decidnos el tamaño de cada partición como se indico en la tabla anterior
 
@@ -123,8 +125,13 @@ Finalización de la instalación de herramientas y después se ejecuta los coman
 
 ![Finalización de instalación de herramientas](<sprint-1/sprint-1/img/fedora/Consola_finalizacion_DeInstalizacion_herramientas.jpeg>)
 
-**Explicación:** En esta parte se certifico al final con "which make rsync curl git wget" la ruta donde se instalaron las herramientas sin arrojar ningun error .
+En esta parte se certifico al final con "which make rsync curl git wget" la ruta donde se instalaron las herramientas sin arrojar ningun error .
 
+![comando --version](<sprint-1/sprint-1/img/fedora/comando_version_1.png>)
+
+![comando --version2](<sprint-1/sprint-1/img/fedora/comando_version_2.png>)
+
+**Explicación:** En estas dos ultimas imágenes se realizo la ejecución del comando --versión para revisar la versión de cada herramienta que se instalo en la maquina de consola. El comando arrojo correctamente la información de versión de cada una sin errores. 
 ## 3. Red
 
 **Qué hicimos:** [adaptador 1 en NAT y adaptador 2 en solo anfitrión en las dos VMs].
