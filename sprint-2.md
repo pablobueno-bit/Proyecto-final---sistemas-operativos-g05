@@ -45,6 +45,7 @@ chmod 640 ~/prueba_permisos.txt && ls -l ~/prueba_permisos.txt
 chmod g+w,o-r ~/prueba_permisos.txt && ls -l ~/prueba_permisos.txt && date
 sudo chown pablo:proyecto ~/prueba_permisos.txt
 ls -l ~/prueba_permisos.txt
+date
 ```
 
 ![sudo permitido/negado, chmod y chown en g05-consola](sprint-2/img/s2-sudo-permisos.png)
