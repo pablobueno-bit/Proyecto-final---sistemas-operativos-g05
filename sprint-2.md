@@ -16,6 +16,7 @@
 ```
 sudo groupadd proyecto
 sudo useradd -m kevin && sudo passwd kevin
+sudo useradd -m invitado && sudo passwd invitado
 sudo usermod -aG proyecto pablo && sudo usermod -aG proyecto kevin
 sudo mkdir -p /srv/proyecto
 sudo chown root:proyecto /srv/proyecto
