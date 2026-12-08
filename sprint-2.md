@@ -57,15 +57,34 @@ date
 
 ## 3. Firewall
 
-**Qué hicimos:** [firewalld activo con SSH permitido; servidor en el puerto 8080; curl desde la gráfica falla y luego responde al abrir el puerto].
+**Qué hicimos:** Activamos `firewalld` con el servicio SSH permitido en `g05-consola`, levantamos un servidor HTTP temporal en el puerto `8080`, comprobamos que `curl` desde `g05-grafica` falla por el bloqueo del firewall y finalmente habilitamos el puerto `8080/tcp` para verificar la respuesta exitosa.
 
 ```bash
-sudo systemctl status firewalld
+# En g05-consola: activar firewalld y permitir SSH
+sudo systemctl enable --now firewalld
+sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --reload
+sudo firewall-cmd --state
 sudo firewall-cmd --list-all
+date
+
+# En g05-consola: obtener IP, levantar servidor en el puerto 8080 y verificar escucha
+ip -br a
 python3 -m http.server 8080 &
-curl -sI http://IP_DE_LA_CONSOLA:8080        # desde la VM gráfica: falla
-sudo firewall-cmd --add-port=8080/tcp
-curl -sI http://IP_DE_LA_CONSOLA:8080        # desde la VM gráfica: responde
+ss -tuln | grep 8080
+
+# En g05-grafica: conexión fallida (puerto bloqueado)
+curl -I --connect-timeout 5 http://IP-DE-CONSOLA:8080
+date
+
+# En g05-consola: abrir el puerto 8080/tcp de forma permanente
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all
+date
+
+# En g05-grafica: conexión exitosa tras abrir el puerto
+curl -I --connect-timeout 5 http://IP-DE-CONSOLA:8080
 date
 ```
 
@@ -73,7 +92,7 @@ date
 ![curl que falla](sprint-2/img/s2-curl-falla.png)
 ![curl que responde](sprint-2/img/s2-curl-ok.png)
 
-**Explicación:** [qué es un puerto y por qué antes no respondía].
+**Explicación:** Un puerto (como el `8080`) es el punto lógico por el que un servicio escucha conexiones de red. Al inicio `curl` fallaba porque `firewalld` en Fedora Server bloquea por defecto las conexiones entrantes a puertos no autorizados; al agregar `8080/tcp` con `--permanent` y recargar las reglas (`--reload`), el tráfico desde `g05-grafica` quedó permitido y el servidor respondió.
 
 ## 4. Llave SSH y actualización
 
