@@ -42,9 +42,10 @@ getent group wheel
 sudo -l -U pablo
 sudo -l -U invitado
 sudo -u invitado sudo -n true
-chmod 640 archivo.txt && ls -l archivo.txt
-chmod u+x archivo.txt && ls -l archivo.txt
-sudo chown kevin:proyecto archivo.txt && ls -l archivo.txt
+touch ~/prueba_permisos.txt
+sudo chown pablo:proyecto ~/prueba_permisos.txt
+sudo chmod 640 ~/prueba_permisos.txt && ls -l ~/prueba_permisos.txt
+sudo chmod g+w,o-r ~/prueba_permisos.txt && ls -l ~/prueba_permisos.txt
 date
 ```
 
