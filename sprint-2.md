@@ -43,9 +43,10 @@ sudo -l -U pablo
 sudo -l -U invitado
 sudo -u invitado sudo -n true
 touch ~/prueba_permisos.txt
-sudo chown pablo:proyecto ~/prueba_permisos.txt
-sudo chmod 640 ~/prueba_permisos.txt && ls -l ~/prueba_permisos.txt
+chown pablo:proyecto ~/prueba_permisos.txt
+chmod 640 ~/prueba_permisos.txt && ls -l ~/prueba_permisos.txt
 sudo chmod g+w,o-r ~/prueba_permisos.txt && ls -l ~/prueba_permisos.txt
+ls -l ~/prueba_permisos.txt
 date
 ```
 
