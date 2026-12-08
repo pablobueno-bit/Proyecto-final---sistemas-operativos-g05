@@ -85,6 +85,7 @@ date
 
 # En g05-grafica: conexión exitosa tras abrir el puerto
 curl -I --connect-timeout 5 http://IP-DE-CONSOLA:8080
+pkill -f http.server
 date
 ```
 
