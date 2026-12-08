@@ -21,7 +21,7 @@ sudo usermod -aG proyecto pablo && sudo usermod -aG proyecto kevin
 sudo mkdir -p /srv/proyecto
 sudo chown root:proyecto /srv/proyecto
 sudo chmod 770 /srv/proyecto
-id pablo
+id pablo && id kevin && id invitado
 getent group proyecto
 ls -ld /srv/proyecto
 date
