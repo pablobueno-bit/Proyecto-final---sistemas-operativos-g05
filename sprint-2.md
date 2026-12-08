@@ -37,7 +37,10 @@ date
 **Qué hicimos:** [un usuario con sudo (grupo `wheel` en Fedora), otro sin sudo al que se le niega; ejemplo de chmod y de chown].
 
 ```
+sudo usermod -aG wheel pablo
+getent group wheel
 sudo -l -U pablo
+sudo -l -U invitado
 sudo -u invitado sudo -n true
 chmod 640 archivo.txt && ls -l archivo.txt
 chmod u+x archivo.txt && ls -l archivo.txt
