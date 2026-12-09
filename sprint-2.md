@@ -113,6 +113,10 @@ date
 **Explicación:** [diferencia entre llave pública y privada].
 
 ## 5. Script gráfico
+nano ~/organizar_archivos.sh
+chmod +x ~/organizar_archivos.sh
+bash -n ~/organizar_archivos.sh
+~/organizar_archivos.sh
 
 **Qué hace:** [`organizar.sh` clasifica los archivos de una carpeta por tipo]. Código: [`scripts/organizar.sh`](scripts/organizar.sh) y [`scripts/organizar.desktop`](scripts/organizar.desktop).
 
