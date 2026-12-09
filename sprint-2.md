@@ -27,8 +27,7 @@ ls -ld /srv/proyecto
 date
 ```
 
-![id, getent y ls -ld](sprint-2/img/s2-usuarios.png)
-![Acceso permitido y acceso negado](sprint-2/img/s2-acceso.png)
+![Usuarios y grupo en consola](sprint-2/img/sprint-2/img/fedora/Consola-Usuarios%20y%20grupo.png)
 
 **Explicación:** [qué muestra cada captura; quién puede entrar y por qué].
 
@@ -48,12 +47,13 @@ ls -l ~/prueba_permisos.txt
 date
 ```
 
-![sudo permitido/negado, chmod y chown en g05-consola](sprint-2/img/s2-sudo-permisos.png)
+![sudo permitido y sudo negado](sprint-2/img/sprint-2/img/fedora/Sudo%20permitido%20y%20Sudo%20negado.png)
+![Ejemplo chown y chmod](sprint-2/img/sprint-2/img/fedora/Ejemplo%20chown%20y%20chmod.png)
 
 **Explicación:**
-* **Grupo `wheel` y `sudo`:** En Fedora, el grupo `wheel` otorga permisos de administrador. `sudo -l -U pablo` confirma privilegios `(ALL) ALL`, mientras que `invitado` queda bloqueado (`is not allowed to run sudo`), aplicando el principio de mínimo privilegio.
-* **Permisos (`chmod`):** `640` deja el archivo en `-rw-r-----` (lectura y escritura para el dueño, solo lectura para el grupo y sin acceso para otros). Con `g+w,o-r` se añade escritura al grupo y se mantiene restringido para otros (`-rw-rw----`).
-* **Propietario y grupo (`chown`):** `sudo chown pablo:proyecto` asigna el archivo al usuario `pablo` y al grupo colaborativo `proyecto`, verificado en el `ls -l` final.
+- **Grupo `wheel` y `sudo`:** En Fedora, el grupo `wheel` otorga permisos de administrador. `sudo -l -U pablo` confirma privilegios `(ALL) ALL`, mientras que `invitado` queda bloqueado (`is not allowed to run sudo`), aplicando el principio de mínimo privilegio.
+- **Permisos (`chmod`):** `640` deja el archivo en `-rw-r-----` (lectura y escritura para el dueño, solo lectura para el grupo y sin acceso para otros). Con `g+w,o-r` se añade escritura al grupo y se mantiene restringido para otros (`-rw-rw----`).
+- **Propietario y grupo (`chown`):** `sudo chown pablo:proyecto` asigna el archivo al usuario `pablo` y al grupo colaborativo `proyecto`, verificado en el `ls -l` final.
 
 ## 3. Firewall
 
@@ -89,9 +89,12 @@ pkill -f http.server
 date
 ```
 
-![Estado del firewall](sprint-2/img/s2-firewall.png)
-![curl que falla](sprint-2/img/s2-curl-falla.png)
-![curl que responde](sprint-2/img/s2-curl-ok.png)
+![Activación firewall, verificación SSH y puerto 8080 cerrado](sprint-2/img/sprint-2/img/fedora/activacion%20firewall,%20verificacion%20ssh%20y%20puerto%208080%20cerrado.png)
+![IP y levantamiento de servidor temporal en VM consola](sprint-2/img/sprint-2/img/fedora/ip%20y%20levantamiento%20de%20servidor%20temporal%20en%20VM%20consola.png)
+![curl que falla desde VM gráfica](sprint-2/img/sprint-2/img/zorin/Curl%20para%20ingresar%20al%20puerto%20en%20VM%20grafica.png)
+![Apertura del puerto 8080 y recarga de reglas](sprint-2/img/sprint-2/img/fedora/se%20abre%20puerto%208080%20y%20se%20recargan%20las%20reglas.png)
+![curl exitoso al habilitar puerto 8080](sprint-2/img/sprint-2/img/zorin/curl%20exitoso%20al%20habilitar%20puerto%208080.png)
+![Detención del servidor temporal](sprint-2/img/sprint-2/img/fedora/al%20detener%20el%20servidor.png)
 
 **Explicación:** Un puerto (como el `8080`) es el punto lógico por el que un servicio escucha conexiones de red. Al inicio `curl` fallaba porque `firewalld` en Fedora Server bloquea por defecto las conexiones entrantes a puertos no autorizados; al agregar `8080/tcp` con `--permanent` y recargar las reglas (`--reload`), el tráfico desde `g05-grafica` quedó permitido y el servidor respondió.
 
@@ -107,20 +110,28 @@ sudo dnf upgrade
 date
 ```
 
-![Ingreso por llave](sprint-2/img/s2-llave.png)
-![Actualización terminada](sprint-2/img/s2-upgrade.png)
+![Creación y copia de llaves SSH](sprint-2/img/sprint-2/img/zorin/creacion%20y%20copiando%20llaves%20ssh.png)
+![Conexión SSH desde VM gráfica](sprint-2/img/sprint-2/img/zorin/conexion%20ssh%20desde%20VM%20grafica%20e%20instalacion%20de%20nano%20en%20consola.png)
+![Verificación hostname y whoami](sprint-2/img/sprint-2/img/fedora/hosname%20y%20whoami.png)
+![Actualización del sistema en VM consola](sprint-2/img/sprint-2/img/fedora/actualizacion%20sistema%20en%20VM%20consola.png)
 
 **Explicación:** [diferencia entre llave pública y privada].
 
 ## 5. Script gráfico
+
+```bash
 nano ~/organizar_archivos.sh
 chmod +x ~/organizar_archivos.sh
 bash -n ~/organizar_archivos.sh
 ~/organizar_archivos.sh
+```
 
 **Qué hace:** [`organizar.sh` clasifica los archivos de una carpeta por tipo]. Código: [`scripts/organizar.sh`](scripts/organizar.sh) y [`scripts/organizar.desktop`](scripts/organizar.desktop).
 
-![Ejecución desde el ícono](sprint-2/img/s2-script-grafico.png)
+![Permisos y ejecución del script](sprint-2/img/sprint-2/img/zorin/chmod%20y%20bash%20luego%20del%20scrip%20de%20consola.png)
+![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/creacion%20de%20.desktop.png)
+![Ícono en el escritorio](sprint-2/img/sprint-2/img/zorin/escritorio.png)
+![Ejecución desde el ícono .desktop](sprint-2/img/sprint-2/img/zorin/abrir%20el%20.desktop%202%20veces.png)
 
 **Explicación:** [la función, el if y el ciclo, explicados con tus palabras].
 
@@ -134,7 +145,7 @@ bash -n ~/organizar_archivos.sh
 date
 ```
 
-![Caso que funciona y caso que falla](sprint-2/img/s2-script-consola.png)
+![Caso que funciona y caso que falla](sprint-2/img/sprint-2/img/zorin/Cazo%20de%20fallo%20y%20caso%20de%20exito%20evidencia%20punto%206.png)
 
 **Explicación:** [qué códigos de salida usa y qué significa cada uno].
 
@@ -153,7 +164,11 @@ ps -eo pid,ppid,stat,comm
 date
 ```
 
-![Procesos R, S, T y Z](sprint-2/img/s2-procesos.png)
+![Instalación de psmisc y htop](sprint-2/img/sprint-2/img/zorin/instalacion%20de%20psmisc%20htop.png)
+![Procesos y lectura de /proc 1](sprint-2/img/sprint-2/img/zorin/procesos%20y%20lectura%20de%20proc%201.png)
+![Procesos y lectura de /proc 2](sprint-2/img/sprint-2/img/zorin/procesos%20y%20lectura%20de%20proc%202.png)
+![Prioridades, señales y estados](sprint-2/img/sprint-2/img/zorin/prioridades,%20señales%20y%20estados%20primero.png)
+![Creación del proceso zombi](sprint-2/img/sprint-2/img/zorin/Creacion%20del%20zombi.png)
 
 **Explicación:** [qué significa cada estado R, S, T y Z].
 
@@ -167,8 +182,12 @@ df -h /var/lib/docker
 date
 ```
 
-![docker version y hello-world](sprint-2/img/s2-docker.png)
-![Docker Root Dir y df](sprint-2/img/s2-docker-datos.png)
+![Verificación de /var y repositorio oficial de Docker](sprint-2/img/sprint-2/img/zorin/verificacion%20de%20var%20y%20agregar%20repositorio%20oficial%20de%20docker.png)
+![Finalización de instalación de los 5 paquetes](sprint-2/img/sprint-2/img/zorin/finalizacion%20de%20instalacion%20de%20los%205%20paquetes.png)
+![Inicio del servicio Docker y adición al grupo docker](sprint-2/img/sprint-2/img/zorin/inicio%20del%20servicio%20docker%20y%20agregar%20al%20grupo%20docker.png)
+![Cierre de sesión y ejecución de docker version](sprint-2/img/sprint-2/img/zorin/cerrar%20sesion%20y%20volver%20a%20entrar%20y%20ejecutar%20docker%20version.png)
+![docker ps y docker run hello-world](sprint-2/img/sprint-2/img/zorin/docker%20ps%20y%20run%20hello%20world.png)
+![docker info y últimos comandos](sprint-2/img/sprint-2/img/zorin/docker%20info%20y%20ultimos%20comandos.png)
 
 **Explicación:** [por qué el grupo docker equivale a ser administrador; por qué los datos van en `/var`].
 
