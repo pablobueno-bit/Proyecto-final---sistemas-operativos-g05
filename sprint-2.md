@@ -190,7 +190,7 @@ Se abre 2 veces el ejecutable .desktop (Organizador grupo 05) donde la primera v
 
 ![Ejecución desde el ícono .desktop](sprint-2/img/sprint-2/img/zorin/abrir%20el%20.desktop%202%20veces.png)
 
-**Explicación:** El condicional `if` detecta que la carpeta ya existe y que no quedan archivos sueltos en la raíz por organizar, por lo que no duplica ni sobreescribe nada y reporta `Archivos organizados: 0`, mostrando intacto el contenido de las subcarpetas.  .
+**Explicación:** El condicional `if` detecta que la carpeta ya existe y que no quedan archivos sueltos en la raíz por organizar, por lo que no duplica ni sobreescribe nada y reporta `Archivos organizados: 0`, mostrando intacto el contenido de las subcarpetas.  . Se borra la carpeta de prueba con `rm -rf ~/pruebas_script ` para lograr ejecutar nuevamente el lanzador y este organice desde 0  los archivos según el tipo como se apreciar en esta ultima imagen.
 
 ## 6. Script de consola
 
@@ -220,7 +220,7 @@ A continuación se realizo la demostración de los 2 casos de `~/backup_proyecto
 ## 7. Procesos
 
 ```bash
-# Procesos y lectura de /proc
+# Instalación de psmisc y htop, Procesos y lectura de /proc
 sudo dnf install -y psmisc htop
 ps aux | head -n 10
 pstree | head -n 10
@@ -231,6 +231,22 @@ head -n 3 /proc/meminfo
 head -n 6 /proc/self/status
 date
 
+```
+se instalan `psmisc` (un paquete de herramientas para administrar procesos) y `htop` (un visor de procesos en tiempo real para la consola, con interfaz a color y navegación con teclado)
+
+![Instalación de psmisc y htop](sprint-2/img/sprint-2/img/zorin/instalacion%20de%20psmisc%20htop.png)
+
+Comencé a ejecutar los comandos para ver los procesos activos, el arbol de procesos, busqueda por nombre y la informacion directa del kernel en `/proc`. 
+
+![Procesos y lectura de /proc 1](sprint-2/img/sprint-2/img/zorin/procesos%20y%20lectura%20de%20proc%201.png)
+
+En esta siguiente imagen se termina de ejecutar todos los comandos de la sección de comandos `Instalación de psmisc y htop, Procesos y lectura de /proc`
+
+![Procesos y lectura de /proc 2](sprint-2/img/sprint-2/img/zorin/procesos%20y%20lectura%20de%20proc%202.png)
+
+**Explicación**: Los comandos `ps aux` y `top -b -n 1` muestran la lista de procesos, uso de CPU/RAM y estado general. `pstree` muestra la jerarquía padre–hijo de los procesos. El pgrep -l sshd: búsqueda del PID de un servicio específico (SSH). `cat /proc/loadavg, head -n 3 /proc/meminfo y head -n 6 /proc/self/status`: archivos virtuales del kernel que muestran carga del sistema, memoria y estado del proceso actual.
+
+```bash
 # Prioridades, señales y estados r-s-t
 ps -eo pid,stat,comm | awk 'NR==1 || $2 ~ /^R/'
 sleep 300 &
@@ -246,36 +262,29 @@ nice -n 10 sleep 200 &
 ps -eo pid,stat,ni,comm | grep "[s]leep 200"
 pkill -f "sleep 200"
 date
+```
 
-# proceso zomby.py
+En esta imagen se puede verificar la ejecución  `ps -eo pid,stat,comm | awk 'NR==1 || $2 ~ /^R/'` para ver un proceso en estado `R`, se ejecuta `sleep 300 &` para lanzar un proceso en segundo plano (nace en estado S - Sleeping) y guardar su PID. Luego se cambiar su prioridad (NI pasa de 0 a 5) con renice y para detenerlo con senal STOP con el comando `kill -STOP $P` (pasa a estado T - Stopped) y reanudarlo con CONT. Por ultimo ejecute el resto de comandos para lanzar un proceso directamente con prioridad 10 (nice) y cerrarlo por nombre (pkill).
+
+![Prioridades, señales y estados](sprint-2/img/sprint-2/img/zorin/prioridades,%20señales%20y%20estados%20primero.png)
+
+```bash
+# proceso zombi.py
 nano ~/zombi.py
-python3 zombi.py &
+python3 ~/zombi.py &
 sleep 1
 ps -eo pid,ppid,stat,comm | awk 'NR==1 || $3 ~ /^Z/'
 date
 ```
-
-
-
-![Instalación de psmisc y htop](sprint-2/img/sprint-2/img/zorin/instalacion%20de%20psmisc%20htop.png)
-
-
-
-![Procesos y lectura de /proc 1](sprint-2/img/sprint-2/img/zorin/procesos%20y%20lectura%20de%20proc%201.png)
-
-
-
-![Procesos y lectura de /proc 2](sprint-2/img/sprint-2/img/zorin/procesos%20y%20lectura%20de%20proc%202.png)
-
-
-
-![Prioridades, señales y estados](sprint-2/img/sprint-2/img/zorin/prioridades,%20señales%20y%20estados%20primero.png)
-
-
+Se demuestra la creación e identificación de un proceso en estado zombi (Z) en g05-consola mediante la creación del script zombi.py con `nano` ejecutadose en segundo plano. Al ejecutarse, el proceso padre (PID 11508) crea un proceso hijo (PID 11510) que finaliza de inmediato, pero como el padre permanece dormido sin leer su código de salida, el hijo queda retenido en la tabla de procesos. Al filtrar los procesos activos con ps y awk, se comprueba que el PID 11510 (asociado al PPID 11508) aparece en estado Z y marcado como python3 <defunct>, confirmando que ya no consume ejecución pero espera ser recogido. finalmente, tras registrar la fecha con date, el proceso padre termina (Hecho) y el sistema libera automáticamente al proceso zombi.
 
 ![Creación del proceso zombi](sprint-2/img/sprint-2/img/zorin/Creacion%20del%20zombi.png)
 
-**Explicación:** [qué significa cada estado R, S, T y Z].
+**Explicación:** A continuación explicaremos que es cada estado (R, S, T y Z):
+* **R (Running / En ejecución):** El proceso está usando la CPU en ese instante o está en la cola listo para ejecutarse.
+* **S (Sleeping / Durmiendo):** El proceso está pausado de forma interrumpible esperando un evento (como un temporizador `sleep`, entrada de teclado o datos de red) y despierta al recibir una señal o completarse ese evento.
+* **T (Stopped / Detenido):** El proceso fue congelado por una señal de control (como `kill -STOP` o `Ctrl + Z`) y no avanza hasta recibir la señal de reanudación (`kill -CONT`).
+* **Z (Zombie / Defunct):** El proceso ya terminó y liberó su memoria, pero su entrada sigue en la tabla de procesos esperando a que su proceso padre recoja su código de salida..
 
 ## 8. Docker Engine
 
