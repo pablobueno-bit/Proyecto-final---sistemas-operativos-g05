@@ -159,7 +159,7 @@ bash -n ~/organizar_archivos.sh
 
 **Qué hace:** [`organizar.sh` clasifica los archivos de una carpeta por tipo]. Código: [`scripts/organizar.sh`](scripts/organizar.sh) y [`scripts/organizar.desktop`](scripts/organizar.desktop).
 
-![Permisos y ejecución del script](sprint-2/img/sprint-2/img/zorin/chmod%20y%20bash%20luego%20del%20scrip%20de%20consola.png)
+![Creación y permisos del script en VM gráfica](sprint-2/img/sprint-2/img/zorin/creacion%20y%20persmisos%20para%20el%20scrip%20VM%20grafica.png)
 ![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/creacion%20de%20.desktop.png)
 ![Ícono en el escritorio](sprint-2/img/sprint-2/img/zorin/escritorio.png)
 ![Ejecución desde el ícono .desktop](sprint-2/img/sprint-2/img/zorin/abrir%20el%20.desktop%202%20veces.png)
@@ -176,6 +176,7 @@ bash -n ~/organizar_archivos.sh
 date
 ```
 
+![Permisos y verificación de sintaxis del script de consola](sprint-2/img/sprint-2/img/zorin/chmod%20y%20bash%20luego%20del%20scrip%20de%20consola.png)
 ![Caso que funciona y caso que falla](sprint-2/img/sprint-2/img/zorin/Cazo%20de%20fallo%20y%20caso%20de%20exito%20evidencia%20punto%206.png)
 
 **Explicación:** [qué códigos de salida usa y qué significa cada uno].
