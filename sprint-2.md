@@ -140,7 +140,7 @@ Se generan las llaves SSH sin frase de paso con el comando `ssh-keygen -t ed2551
 
 (pendiente cambiar mañana a primera hora)
 
-![Verificación hostname y whoami](sprint-2/img/sprint-2/img/fedora/hostname%20y%20whoami.png)
+![Verificación hostname y whoami](sprint-2/img/sprint-2/img/zorin/hostname%20y%20whoami.png)
 
 Se realizo la actualización del sistema con `sudo dnf upgrade -y` (-y es la respuesta automática "si" para actualizar los paquetes ya que sin esto, el sistema preguntaría `¿Está de acuerdo [s/N]:` lo cual no afecta el resultado, solo es para ahorrarse esa pausa, también aclaro, creo que me confundí al ejecutar el comando directamente en consola pero seria el mismo resultado en la VM g05-grafica por ssh a la g05-consola).
 
