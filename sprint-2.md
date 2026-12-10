@@ -47,7 +47,12 @@ ls -l ~/prueba_permisos.txt
 date
 ```
 
+
+
 ![sudo permitido y sudo negado](sprint-2/img/sprint-2/img/fedora/Sudo%20permitido%20y%20Sudo%20negado.png)
+
+
+
 ![Ejemplo chown y chmod](sprint-2/img/sprint-2/img/fedora/Ejemplo%20chown%20y%20chmod.png)
 
 **Explicación:**
