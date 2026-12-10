@@ -27,6 +27,8 @@ ls -ld /srv/proyecto
 date
 ```
 
+Para empezar decidimos ejecutar todos los comandos de forma consecutiva para la creacion de los 2 nuevos usuarios (kevin y invitado) y la creación del grupo proyecto 
+
 ![Usuarios y grupo en consola](sprint-2/img/sprint-2/img/fedora/Consola-Usuarios%20y%20grupo.png)
 
 **Explicación:** Se realizo la ejecución de todos los comando requeridos para la configuración de usuarios, creación del grupo proyecto y permisos /srv/proyecto en Fedora Server. Donde la imagen evidencia la creación del grupo proyecto, los usuarios Kevin y invitado para luego asignar los usuarios pablo y kevin al grupo con usermod -aG y la configuración de /srv/proyecto con la propiedad root:proyecto y se restringieron sus permisos a `770` (drwxrwx---), otorgando control total al dueño y al grupo, y bloqueando cualquier acceso a otros usuarios. validando con el comando id pablo && id kevin && id invitado siendo asi que este comando certifica que invitado no pertenece al grupo proyecto y con getent group proyecto arroja los usuarios que si pertenecen al grupo `proyecto` (GID `1001`) y pos ultimo se concatena el comando ls -ld /srv/proyecto el cual ` muestra los permisos `drwxrwx---` y la propiedad `root proyecto` con el comando daten para evidenciar la fecha de la captura.
@@ -80,7 +82,7 @@ ss -tuln | grep 8080
 
 # En g05-grafica: conexión fallida (puerto bloqueado)
 curl -I --connect-timeout 5 http://IP-DE-CONSOLA:8080
-date
+
 
 # En g05-consola: abrir el puerto 8080/tcp de forma permanente
 sudo firewall-cmd --permanent --add-port=8080/tcp
@@ -94,30 +96,58 @@ pkill -f http.server
 date
 ```
 
+En la imagen a continuación se realiza la ejecución de los comandos para activar el `firewalld` y el estado inicial de puertos.  Al revisar el estado con `--state` y `--list-all`, se confirma que el firewall está en ejecución (`running`), que el servicio `ssh` está permitido y que la línea `ports:` aparece vacía demostrando que el puerto `8080/tcp` está cerrado antes de iniciar las pruebas, junto con la fecha y hora mediante `date`.
+
 ![Activación firewall, verificación SSH y puerto 8080 cerrado](sprint-2/img/sprint-2/img/fedora/activacion%20firewall,%20verificacion%20ssh%20y%20puerto%208080%20cerrado.png)
+
+En la imagen vemos la ip de la VM g05-consola para realizar desde la VM g05-grafica el ssh para realizar el intento de acceder al puerto del servidor wed temporal que levantamos con `python3 -m http.server 8080 &` y `ss -tuln | grep 8080`
+
 ![IP y levantamiento de servidor temporal en VM consola](sprint-2/img/sprint-2/img/fedora/ip%20y%20levantamiento%20de%20servidor%20temporal%20en%20VM%20consola.png)
+
+Ahora verificamos que efectivamente el intento de acceder con `curl -I --connect-timeout 5 http://IP-DE-CONSOLA:8080` falla debido a que aun no abrimos el puerto 8080 
+
 ![curl que falla desde VM gráfica](sprint-2/img/sprint-2/img/zorin/Curl%20para%20ingresar%20al%20puerto%20en%20VM%20grafica.png)
+
+Procedemos a abrir el puerto 8080 usando `sudo firewall-cmd --permanent --add-port=8080/tcp` para luego usar `sudo firewall-cmd --reload` para recargar las reglas y comprobamos que el puerto 8080 ya aparece en `ports` al ejecutar `sudo firewall-cmd --list-all && date` como se ve en la evidencia a continuacion.
+
 ![Apertura del puerto 8080 y recarga de reglas](sprint-2/img/sprint-2/img/fedora/se%20abre%20puerto%208080%20y%20se%20recargan%20las%20reglas.png)
+
+Se realizo nuevamente el comando `curl -I --connect-timeout 5 http://192.168.56.102:8080` y se concateno con `date` dando como resultado una conexión exitosa como se muestra en la iamgen
+
 ![curl exitoso al habilitar puerto 8080](sprint-2/img/sprint-2/img/zorin/curl%20exitoso%20al%20habilitar%20puerto%208080.png)
+
+Ahora para finalizar el punto de firewall procedí a detener el servidor usando `pkill -f http.server`
+
 ![Detención del servidor temporal](sprint-2/img/sprint-2/img/fedora/al%20detener%20el%20servidor.png)
 
 **Explicación:** Un puerto (como el `8080`) es el punto lógico por el que un servicio escucha conexiones de red. Al inicio `curl` fallaba porque `firewalld` en Fedora Server bloquea por defecto las conexiones entrantes a puertos no autorizados; al agregar `8080/tcp` con `--permanent` y recargar las reglas (`--reload`), el tráfico desde `g05-grafica` quedó permitido y el servidor respondió.
 
 ## 4. Llave SSH y actualización
 
-**Qué hicimos:** [generamos el par de llaves en la gráfica, copiamos la pública a la consola y entramos sin contraseña; actualizamos el sistema].
+**Qué hicimos:** generamos el par de llaves en la gráfica, copiamos la pública a la consola y entramos sin contraseña; actualizamos el sistema.
 
 ```bash
-ssh-keygen -t ed25519
-ssh-copy-id usuario@IP_DE_LA_CONSOLA
-ssh usuario@IP_DE_LA_CONSOLA
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C "pablo-g05"
+ssh-copy-id -i ~/.ssh/id_ed25519.pub pablo@192.168.56.102
+sssh -o PasswordAuthentication=no pablo@192.168.56.102
 sudo dnf upgrade
 date
 ```
 
+Se generan las llaves SSH sin frase de paso con el comando `ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C "pablo-g05"` como se puede apreciar en la imagen y se copia la llave publica a g05-consola con `ssh-copy-id -i ~/.ssh/id_ed25519.pub USUARIO_CONSOLA@IP-DE-CONSOLA` que pide la contraseña una única vez.
+
 ![Creación y copia de llaves SSH](sprint-2/img/sprint-2/img/zorin/creacion%20y%20copiando%20llaves%20ssh.png)
+
+
+
 ![Conexión SSH desde VM gráfica](sprint-2/img/sprint-2/img/zorin/conexion%20ssh%20desde%20VM%20grafica%20e%20instalacion%20de%20nano%20en%20consola.png)
+
+
+
 ![Verificación hostname y whoami](sprint-2/img/sprint-2/img/fedora/hosname%20y%20whoami.png)
+
+
+
 ![Actualización del sistema en VM consola](sprint-2/img/sprint-2/img/fedora/actualizacion%20sistema%20en%20VM%20consola.png)
 
 **Explicación:** [diferencia entre llave pública y privada].
