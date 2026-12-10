@@ -159,8 +159,31 @@ bash -n ~/organizar_archivos.sh
 
 **Qué hace:** [`organizar.sh` clasifica los archivos de una carpeta por tipo]. Código: [`scripts/organizar.sh`](scripts/organizar.sh) y [`scripts/organizar.desktop`](scripts/organizar.desktop).
 
+Se crea el archivo del script con `nano ~/organizar_archivos.sh` y se le otorgan permisos con `chmod` y `bash` revisa que no haya errrores de escritura y por ultimo se verifica que que el script funcione con `~/organizar_archivos.sh`
+
 ![Creación y permisos del script en VM gráfica](sprint-2/img/sprint-2/img/zorin/creacion%20y%20persmisos%20para%20el%20scrip%20VM%20grafica.png)
+
+```bash
+# Para la creación del archivo del .desktop 
+mkdir -p ~/.local/share/applications
+nano ~/.local/share/applications/miscript.desktop
+chmod +x ~/.local/share/applications/miscript.desktop
+ls ~
+
+# Se copia el lanzador al escritorio:
+cp ~/.local/share/applications/miscript.desktop ~/Escritorio/
+# Permisos de ejecución para la copia del escritorio
+chmod +x ~/Escritorio/miscript.desktop
+
+#Comando para borrar la carpeta de prueba, antes de la toma de evidencia:
+rm -rf ~/pruebas_script 
+```
+
+
+
 ![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/creacion%20de%20.desktop.png)
+
+
 ![Ícono en el escritorio](sprint-2/img/sprint-2/img/zorin/escritorio.png)
 ![Ejecución desde el ícono .desktop](sprint-2/img/sprint-2/img/zorin/abrir%20el%20.desktop%202%20veces.png)
 
