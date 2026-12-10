@@ -81,7 +81,7 @@ python3 -m http.server 8080 &
 ss -tuln | grep 8080
 
 # En g05-grafica: conexión fallida (puerto bloqueado)
-curl -I --connect-timeout 5 http://IP-DE-CONSOLA:8080
+curl -I --connect-timeout 5 http://192.168.56.102:8080
 
 
 # En g05-consola: abrir el puerto 8080/tcp de forma permanente
@@ -91,7 +91,7 @@ sudo firewall-cmd --list-all
 date
 
 # En g05-grafica: conexión exitosa tras abrir el puerto
-curl -I --connect-timeout 5 http://IP-DE-CONSOLA:8080
+curl -I --connect-timeout 5 http://192.168.56.102:8080
 pkill -f http.server
 date
 ```
@@ -104,7 +104,7 @@ En la imagen vemos la ip de la VM g05-consola para realizar desde la VM g05-graf
 
 ![IP y levantamiento de servidor temporal en VM consola](sprint-2/img/sprint-2/img/fedora/ip%20y%20levantamiento%20de%20servidor%20temporal%20en%20VM%20consola.png)
 
-Ahora verificamos que efectivamente el intento de acceder con `curl -I --connect-timeout 5 http://IP-DE-CONSOLA:8080` falla debido a que aun no abrimos el puerto 8080 
+Ahora verificamos que efectivamente el intento de acceder con `curl -I --connect-timeout 5 http://192.168.56.102:8080` falla debido a que aun no abrimos el puerto 8080 
 
 ![curl que falla desde VM gráfica](sprint-2/img/sprint-2/img/zorin/Curl%20para%20ingresar%20al%20puerto%20en%20VM%20grafica.png)
 
@@ -157,7 +157,7 @@ bash -n ~/organizar_archivos.sh
 ~/organizar_archivos.sh
 ```
 
-**Qué hace:** [`organizar.sh` clasifica los archivos de una carpeta por tipo]. Código: [`scripts/organizar.sh`](scripts/organizar.sh) y [`scripts/organizar.desktop`](scripts/organizar.desktop).
+**Qué hicimos:** creamos con nano el archivo `organizar_archivos.sh` que clasifica los archivos de una carpeta por tipo. Se le asignaron los permisos necesarios y se verifico que funcionara correctamente.
 
 Se crea el archivo del script con `nano ~/organizar_archivos.sh` y se le otorgan permisos con `chmod` y `bash` revisa que no haya errrores de escritura y por ultimo se verifica que que el script funcione con `~/organizar_archivos.sh`
 
@@ -198,35 +198,82 @@ Se abre 2 veces el ejecutable .desktop (Organizador grupo 05) donde la primera v
 **Qué hace:** [`respaldo.sh` crea un .tar.gz de una carpeta con validaciones]. Código: [`scripts/respaldo.sh`](scripts/respaldo.sh).
 
 ```bash
-./respaldo.sh /srv/proyecto ~/respaldos ; echo "codigo: $?"
-./respaldo.sh /noexiste ~/respaldos ; echo "codigo: $?"
-date
+ssh pablo@192.168.56.102
+nano ~/backup_proyecto.sh
+chmod +x ~/backup_proyecto.sh
+bash -n ~/backup_proyecto.sh
 ```
+Para realizar los siguientes puntos se realizo la conexión por `ssh` para facilitar el proceso y se realizo una actualización de nano (por si acaso), se concedieron los permisos con `chmod` y verificación de errores con `bash` como en el script de g05-grafica   
 
 ![Permisos y verificación de sintaxis del script de consola](sprint-2/img/sprint-2/img/zorin/chmod%20y%20bash%20luego%20del%20scrip%20de%20consola.png)
+
+```bash
+~/backup_proyecto.sh /carpeta/inexistente ; echo "Codigo de salida: $?"
+~/backup_proyecto.sh /tmp ; echo "Codigo de salida: $?"
+date
+```
+A continuación se realizo la demostración de los 2 casos de `~/backup_proyecto.sh`, donde uno resulta en fallo y el siguiente resulta Exitoso y realiza el respaldo correctamente y por ultimo se muestra con `date` el momento de la toma de evidencia.
+
 ![Caso que funciona y caso que falla](sprint-2/img/sprint-2/img/zorin/Cazo%20de%20fallo%20y%20caso%20de%20exito%20evidencia%20punto%206.png)
 
-**Explicación:** [qué códigos de salida usa y qué significa cada uno].
+**Explicación:** el manejo de los códigos de salida ($?) del script backup_proyecto.sh: devuelve el código `2` cuando la carpeta de destino pasada como argumento no existe (/carpeta/inexistente), indicando a la terminal que el proceso falló y deteniendo la ejecución (además del código `1` previsto en la validación inicial si se omite el argumento), mientras que devuelve el código `0` al recibir una ruta válida (/tmp), confirmando que el respaldo comprimido .tar.gz de /srv/proyecto se creó correctamente y sin errores..
 
 ## 7. Procesos
 
 ```bash
-ps -eo pid,stat,comm | head
-top -b -n 1 | head -n 12
-pstree | head
-pgrep -l bash
+# Procesos y lectura de /proc
+sudo dnf install -y psmisc htop
+ps aux | head -n 10
+pstree | head -n 10
+pgrep -l sshd
+top -b -n 1 | head -n 15
+cat /proc/loadavg
+head -n 3 /proc/meminfo
+head -n 6 /proc/self/status
+date
+
+# Prioridades, señales y estados r-s-t
+ps -eo pid,stat,comm | awk 'NR==1 || $2 ~ /^R/'
 sleep 300 &
-renice -n 5 -p PID
-kill -STOP PID ; kill -CONT PID ; kill PID
+P=$!
+ps -o pid,stat,ni,comm -p $P
+renice -n 5 -p $P
+ps -o pid,stat,ni,comm -p $P
+kill -STOP $P
+ps -o pid,stat,comm -p $P
+kill -CONT $P
+kill $P
+nice -n 10 sleep 200 &
+ps -eo pid,stat,ni,comm | grep "[s]leep 200"
+pkill -f "sleep 200"
+date
+
+# proceso zomby.py
+nano ~/zombi.py
 python3 zombi.py &
-ps -eo pid,ppid,stat,comm
+sleep 1
+ps -eo pid,ppid,stat,comm | awk 'NR==1 || $3 ~ /^Z/'
 date
 ```
 
+
+
 ![Instalación de psmisc y htop](sprint-2/img/sprint-2/img/zorin/instalacion%20de%20psmisc%20htop.png)
+
+
+
 ![Procesos y lectura de /proc 1](sprint-2/img/sprint-2/img/zorin/procesos%20y%20lectura%20de%20proc%201.png)
+
+
+
 ![Procesos y lectura de /proc 2](sprint-2/img/sprint-2/img/zorin/procesos%20y%20lectura%20de%20proc%202.png)
+
+
+
 ![Prioridades, señales y estados](sprint-2/img/sprint-2/img/zorin/prioridades,%20señales%20y%20estados%20primero.png)
+
+
+
 ![Creación del proceso zombi](sprint-2/img/sprint-2/img/zorin/Creacion%20del%20zombi.png)
 
 **Explicación:** [qué significa cada estado R, S, T y Z].
