@@ -47,11 +47,11 @@ ls -l ~/prueba_permisos.txt
 date
 ```
 
-
+En esta primera imagen se realizo la ejecución de los dos primeros comandos para la asignación y comprobación de privilegios. Se aprecia la comprobación del usuario `pablo` con sudo permitido y el usuario `invitado` con sudo negado
 
 ![sudo permitido y sudo negado](sprint-2/img/sprint-2/img/fedora/Sudo%20permitido%20y%20Sudo%20negado.png)
 
-
+Ahora podemos apreciar la ejecución del resto de comandos para la creación del archivo con touch ~/prueba_permisos.txt y asiganr permisos con chmod (no requiere sudo al ser el dueño del archivo y pertenecer al grupo `wheel`) y sudo chowm (si requiere sudo por seguridad de linux ya que solo root puede transferir la propiedad de un archivo a otro usuario)
 
 ![Ejemplo chown y chmod](sprint-2/img/sprint-2/img/fedora/Ejemplo%20chown%20y%20chmod.png)
 
