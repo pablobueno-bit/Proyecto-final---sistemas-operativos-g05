@@ -11,7 +11,7 @@
 
 ## 1. Usuarios y grupo
 
-**Qué hicimos:** [un usuario por integrante, el grupo `proyecto` y la carpeta `/srv/proyecto`: el grupo lee y escribe, los demás no entran].
+**Qué hicimos:** Un usuario por integrante y un usuario invitado, el grupo `proyecto` y la carpeta `/srv/proyecto`: el grupo lee y escribe, los demás no entran.
 
 ```bash
 sudo groupadd proyecto
