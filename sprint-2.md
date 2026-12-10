@@ -138,7 +138,7 @@ Se generan las llaves SSH sin frase de paso con el comando `ssh-keygen -t ed2551
 
 ![Creación y copia de llaves SSH](sprint-2/img/sprint-2/img/zorin/creacion%20y%20copiando%20llaves%20ssh.png)
 
-(pendiente cambiar mañana a primera hora)
+Se `ejecuo hostname && whoami && date` para verificar que si estuviera correcta la conexión por el comando `ssh` ejecutado anteriormente  
 
 ![Verificación hostname y whoami](sprint-2/img/sprint-2/img/zorin/hostname%20y%20whoami.png)
 
