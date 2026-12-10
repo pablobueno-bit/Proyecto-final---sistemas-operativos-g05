@@ -129,28 +129,24 @@ Ahora para finalizar el punto de firewall procedí a detener el servidor usando 
 ```bash
 ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C "pablo-g05"
 ssh-copy-id -i ~/.ssh/id_ed25519.pub pablo@192.168.56.102
-sssh -o PasswordAuthentication=no pablo@192.168.56.102
-sudo dnf upgrade
+ssh -o PasswordAuthentication=no pablo@192.168.56.102
+sudo dnf upgrade -y
 date
 ```
 
-Se generan las llaves SSH sin frase de paso con el comando `ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C "pablo-g05"` como se puede apreciar en la imagen y se copia la llave publica a g05-consola con `ssh-copy-id -i ~/.ssh/id_ed25519.pub USUARIO_CONSOLA@IP-DE-CONSOLA` que pide la contraseña una única vez.
+Se generan las llaves SSH sin frase de paso con el comando `ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C "pablo-g05"` como se puede apreciar en la imagen y se copia la llave publica a g05-consola con `ssh-copy-id -i ~/.ssh/id_ed25519.pub USUARIO_CONSOLA@IP-DE-CONSOLA` que pide la contraseña una única vez. Al final se ingresa sin contraseña a g05-consola con el comando `ssh -o PasswordAuthentication=no pablo@192.168.56.102` de forma exitosa
 
 ![Creación y copia de llaves SSH](sprint-2/img/sprint-2/img/zorin/creacion%20y%20copiando%20llaves%20ssh.png)
 
-
-
-![Conexión SSH desde VM gráfica](sprint-2/img/sprint-2/img/zorin/conexion%20ssh%20desde%20VM%20grafica%20e%20instalacion%20de%20nano%20en%20consola.png)
-
-
+(pendiente cambiar mañana a primera hora)
 
 ![Verificación hostname y whoami](sprint-2/img/sprint-2/img/fedora/hosname%20y%20whoami.png)
 
-
+Se realizo la actualización del sistema con `sudo dnf upgrade -y` (-y es la respuesta automática "si" para actualizar los paquetes ya que sin esto, el sistema preguntaría `¿Está de acuerdo [s/N]:` lo cual no afecta el resultado, solo es para ahorrarse esa pausa, también aclaro, creo que me confundí al ejecutar el comando directamente en consola pero seria el mismo resultado en la VM g05-grafica por ssh a la g05-consola).
 
 ![Actualización del sistema en VM consola](sprint-2/img/sprint-2/img/fedora/actualizacion%20sistema%20en%20VM%20consola.png)
 
-**Explicación:** [diferencia entre llave pública y privada].
+**Explicación:** La diferencia entre llave pública y llave privada:** La **llave pública** (`id_ed25519.pub`) actúa como un candado que puede compartirse sin riesgo y se instala en el servidor remoto (`g05-consola`), mientras que la **llave privada** (`id_ed25519`) es la única credencial capaz de abrirlo y permanece estrictamente guardada y secreta en el equipo cliente (`g05-grafica`), cabe aclarar que a pesar que ambas comparte el mismo nombre base `id_ed25519`pero por dentro tienen contenido, tamaño, permisos y funciones completamente distintos. Al conectarse, el servidor valida criptográficamente que el cliente posee la llave privada correspondiente, permitiendo el acceso sin enviar contraseñas por la red.
 
 ## 5. Script gráfico
 
