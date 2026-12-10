@@ -29,7 +29,7 @@ date
 
 ![Usuarios y grupo en consola](sprint-2/img/sprint-2/img/fedora/Consola-Usuarios%20y%20grupo.png)
 
-**Explicación:** [qué muestra cada captura; quién puede entrar y por qué].
+**Explicación:** Se realizo la ejecución de todos los comando requeridos para la configuración de usuarios, creación del grupo proyecto y permisos /srv/proyecto en Fedora Server. Donde la imagen evidencia la creación del grupo proyecto, los usuarios Kevin y invitado para luego asignar los usuarios pablo y kevin al grupo con usermod -aG y la configuración de /srv/proyecto con la propiedad root:proyecto y se restringieron sus permisos a `770` (drwxrwx---), otorgando control total al dueño y al grupo, y bloqueando cualquier acceso a otros usuarios. validando con el comando id pablo && id kevin && id invitado siendo asi que este comando certifica que invitado no pertenece al grupo proyecto y con getent group proyecto arroja los usuarios que si pertenecen al grupo `proyecto` (GID `1001`) y pos ultimo se concatena el comando ls -ld /srv/proyecto el cual ` muestra los permisos `drwxrwx---` y la propiedad `root proyecto` con el comando daten para evidenciar la fecha de la captura.
 
 ## 2. sudo y permisos
 
