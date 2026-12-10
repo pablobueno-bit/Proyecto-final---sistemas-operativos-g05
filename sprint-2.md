@@ -150,6 +150,8 @@ Se realizo la actualización del sistema con `sudo dnf upgrade -y` (-y es la res
 
 ## 5. Script gráfico
 
+**Qué hicimos:** creamos con nano el archivo `organizar_archivos.sh` que clasifica los archivos de una carpeta por tipo. Se le asignaron los permisos necesarios y se verifico que funcionara correctamente. Al igual que se crea el Lanzador `.desktop` y se verifico su funcionamiento correctamente
+
 ```bash
 nano ~/organizar_archivos.sh
 chmod +x ~/organizar_archivos.sh
@@ -157,9 +159,7 @@ bash -n ~/organizar_archivos.sh
 ~/organizar_archivos.sh
 ```
 
-**Qué hicimos:** creamos con nano el archivo `organizar_archivos.sh` que clasifica los archivos de una carpeta por tipo. Se le asignaron los permisos necesarios y se verifico que funcionara correctamente.
-
-Se crea el archivo del script con `nano ~/organizar_archivos.sh` y se le otorgan permisos con `chmod` y `bash` revisa que no haya errrores de escritura y por ultimo se verifica que que el script funcione con `~/organizar_archivos.sh`
+Se crea el archivo `.sh` del script con `nano ~/organizar_archivos.sh` y se le otorgan permisos con `chmod` y `bash` revisa que no haya errrores de escritura y por ultimo se verifica que que el script funcione con `~/organizar_archivos.sh`
 
 ![Creación y permisos del script en VM gráfica](sprint-2/img/sprint-2/img/zorin/creacion%20y%20persmisos%20para%20el%20scrip%20VM%20grafica.png)
 
@@ -178,8 +178,7 @@ chmod +x ~/Escritorio/miscript.desktop
 #Comando para borrar la carpeta de prueba, antes de la toma de evidencia:
 rm -rf ~/pruebas_script 
 ```
-
-
+Se crea el archivo del `.desktop` con `nano` y se le da permisos `chmod +x` luego se uso `ls ~` para ver el nombre de la carpeta del escritorio luego se copio al escritorio el lanzador con `cp ~`  y se le da permisos `chmod +x` para por ultimo borrar la carpeta de prueba con `rm -rf ~/pruebas_script ` como se puede apreciar a continuacion.
 
 ![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/creacion%20de%20.desktop.png)
 
