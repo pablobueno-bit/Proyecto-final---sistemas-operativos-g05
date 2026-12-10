@@ -183,11 +183,15 @@ rm -rf ~/pruebas_script
 
 ![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/creacion%20de%20.desktop.png)
 
+Se muestra el icono del ejecutable en el escritorio despues de la ejecución de los anteriores comandos
 
 ![Ícono en el escritorio](sprint-2/img/sprint-2/img/zorin/escritorio.png)
+
+Se abre 2 veces el ejecutable .desktop (Organizador grupo 05) donde la primera ventana muestra que se ejecuto el script y organizo correctamente los archivos según el tipo de archivo y en la segunda ventana del ejecutable el script se ejecuta nuevamente pero ya no hay archivos que organizar ya que esto lo hizo la primera ejecución. 
+
 ![Ejecución desde el ícono .desktop](sprint-2/img/sprint-2/img/zorin/abrir%20el%20.desktop%202%20veces.png)
 
-**Explicación:** [la función, el if y el ciclo, explicados con tus palabras].
+**Explicación:** El condicional `if` detecta que la carpeta ya existe y que no quedan archivos sueltos en la raíz por organizar, por lo que no duplica ni sobreescribe nada y reporta `Archivos organizados: 0`, mostrando intacto el contenido de las subcarpetas.  .
 
 ## 6. Script de consola
 
