@@ -353,10 +353,19 @@ DATO CURIOSO: La imagen hello-world es diminuta. Esta imagen de prueba está hec
 
 ## Código del sprint
 
+```bash
+ssh pablo@192.168.56.102
+echo "NN05-MD42" > ~/codigo_sprint2.txt
+cat ~/codigo_sprint2.txt && date
+```
+Se guardo en cada VM el código del grupo para el sprint 2
+
 ![codigo_sprint2.txt con cat y date](sprint-2/img/s2-codigo.png)
 
 ## Errores y soluciones
 
 | Error | Causa | Solución |
 |---|---|---|
-| [ ] | [ ] | [ ] |
+| La VM de consola se reiniciaba sola | Desconocida | Reiniciar el equipo |
+| ssh en primeros intentos no responde | Un numero mal digitado | Se digito correctamente el IP de la VM de consola |
+| cargado de imagenes en Githud | los espacios | Quitarlos y reemplazarlos por `_` |
