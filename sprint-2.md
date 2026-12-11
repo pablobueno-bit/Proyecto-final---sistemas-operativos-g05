@@ -194,7 +194,7 @@ Se abre 2 veces el ejecutable .desktop (Organizador grupo 05) donde la primera v
 
 ## 6. Script de consola
 
-**Qué hace:** [`respaldo.sh` crea un .tar.gz de una carpeta con validaciones]. Código: [`scripts/respaldo.sh`](scripts/respaldo.sh).
+**Qué hace:** En Fedora Server (`g05-consola`) por medio de la conexion `ssh` se desarrolló el script en Bash `backup_proyecto.sh` para automatizar el respaldo del directorio `/srv/proyecto`. Se le otorgaron permisos de ejecución (`chmod +x`), se validó su sintaxis con `bash -n` y se realizaron pruebas de ejecución exitosa y fallo controlado, confirmando mediante `echo $?` que retorna código `0` cuando el respaldo finaliza correctamente y un valor distinto de cero ante un error.
 
 ```bash
 ssh pablo@192.168.56.102
