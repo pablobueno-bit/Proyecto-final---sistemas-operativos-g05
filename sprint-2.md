@@ -300,7 +300,7 @@ sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 
 Se realiza la ejecucion de `cat, uname -m` solamente para verificar versión de Fedora y la arquitectura del procesador para verificar compatibilidad con los paquetes de docker, con el comando `df -h /var` el espacio total, usado y disponible de la partición donde se monta `/var`. Luego ejecutando `ping -c 2 download.docker.com` Envía solo 2 paquetes de prueba (-c 2) al servidor de Docker para comprobar conectividad a internet y resolución DNS antes de instalar. ya con `sudo dnf config-manager addrepo --from-repofile` ejecutandose, este descarga y agrega el repositorio oficial de Docker CE a dnf, permitiendo que Fedora encuentre e instale la versión oficial de Docker. Ya ultimo `sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin` se descarga todo lo necesario para compilar imagenes y gestionas aplicaciones multicontenedor.
 
-![Verificación de /var y repositorio oficial de Docker](sprint-2/img/sprint-2/img/zorin/verificacion%20de%20var%20y%20agregar%20repositorio%20oficial%20de%20docker.png)
+![Verificación de /var y repositorio oficial de Docker](sprint-2/img/sprint-2/img/zorin/verificacion_de_var-y_agregar_repo_oficial_de_docker.png)
 
 En esta imagen solo es para confirmar que se realizo la instalación de todo lo anterior de forma correcta y si errores. algo curioso es  que al final se instalaron 7 paquetes en total.
 
