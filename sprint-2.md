@@ -266,7 +266,7 @@ date
 
 En esta imagen se puede verificar la ejecución  `ps -eo pid,stat,comm | awk 'NR==1 || $2 ~ /^R/'` para ver un proceso en estado `R`, se ejecuta `sleep 300 &` para lanzar un proceso en segundo plano (nace en estado S - Sleeping) y guardar su PID. Luego se cambiar su prioridad (NI pasa de 0 a 5) con renice y para detenerlo con senal STOP con el comando `kill -STOP $P` (pasa a estado T - Stopped) y reanudarlo con CONT. Por ultimo ejecute el resto de comandos para lanzar un proceso directamente con prioridad 10 (nice) y cerrarlo por nombre (pkill).
 
-![Prioridades, señales y estados](sprint-2/img/sprint-2/img/zorin/prioridades,%20señales%20y%20estados%20primero.png)
+![Prioridades, señales y estados](sprint-2/img/sprint-2/img/zorin/prioridades_señales_y_estados_r-s-t.png)
 
 ```bash
 # proceso zombi.py
