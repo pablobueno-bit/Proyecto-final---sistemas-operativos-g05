@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Organizador Grupo 05
+Comment=Organiza archivos por extension
+Exec=/home/pablo/organizar_archivos.sh
+Icon=utilities-terminal
+Terminal=true
+Categories=Utility;
