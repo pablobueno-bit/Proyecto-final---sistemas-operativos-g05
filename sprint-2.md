@@ -180,15 +180,15 @@ rm -rf ~/pruebas_script
 ```
 Se crea el archivo del `.desktop` con `nano` y se le da permisos `chmod +x` luego se uso `ls ~` para ver el nombre de la carpeta del escritorio luego se copio al escritorio el lanzador con `cp ~`  y se le da permisos `chmod +x` para por ultimo borrar la carpeta de prueba con `rm -rf ~/pruebas_script ` como se puede apreciar a continuacion.
 
-![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/sprint-2/img/sprint-2/img/zorin/creacionde.desktop.png)
+![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/creacionde.desktop.png)
 
 Se muestra el icono del ejecutable en el escritorio despues de la ejecución de los anteriores comandos
 
-![Ícono en el escritorio](sprint-2/img/sprint-2/img/zorin/escritorio.png)
+![Ícono en el escritorio](sprint-2/img/sprint-2/img/zorin/.descktop_en_el_escritorio.png)
 
 Se abre 2 veces el ejecutable .desktop (Organizador grupo 05) donde la primera ventana muestra que se ejecuto el script y organizo correctamente los archivos según el tipo de archivo y en la segunda ventana del ejecutable el script se ejecuta nuevamente pero ya no hay archivos que organizar ya que esto lo hizo la primera ejecución. 
 
-![Ejecución desde el ícono .desktop](sprint-2/img/sprint-2/img/zorin/abrir%20el%20.desktop%202%20veces.png)
+![Ejecución desde el ícono .desktop](sprint-2/img/sprint-2/img/zorin/abrir_el_.desktop_2_veces.png)
 
 **Explicación:** El condicional `if` detecta que la carpeta ya existe y que no quedan archivos sueltos en la raíz por organizar, por lo que no duplica ni sobreescribe nada y reporta `Archivos organizados: 0`, mostrando intacto el contenido de las subcarpetas.  . Se borra la carpeta de prueba con `rm -rf ~/pruebas_script ` para lograr ejecutar nuevamente el lanzador y este organice desde 0  los archivos según el tipo como se apreciar en esta ultima imagen.
 
