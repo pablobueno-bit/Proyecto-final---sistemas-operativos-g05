@@ -10,7 +10,7 @@
  title="Sprint 2" frameborder="0" allowfullscreen></iframe>
 
 
-- **Scripts del Sprint 2:** [Ver carpeta de scripts en el repositorio]([https://github.com/USUARIO/NOMBRE-REPO/tree/main/scripts](https://github.com/pablobueno-bit/Proyecto-final---sistemas-operativos-g05/tree/main/sprint-2/scripts))
+- **Scripts del Sprint 2:** [Ver carpeta de scripts en el repositorio](https://github.com/pablobueno-bit/Proyecto-final---sistemas-operativos-g05/tree/main/sprint-2/scripts)
 
 ## 1. Usuarios y grupo
 
