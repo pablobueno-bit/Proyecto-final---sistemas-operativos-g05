@@ -6,7 +6,7 @@
 
 ## Video del sprint
 
-<iframe width="560" height="315" src="https://www.youtube.com/watch?v=xHclSj7Gzrg" title="Sprint 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/xHclSj7Gzrg" title="Sprint 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 
 - **Scripts del Sprint 2:** [Ver carpeta de scripts en el repositorio](https://github.com/pablobueno-bit/Proyecto-final---sistemas-operativos-g05/tree/main/sprint-2/scripts)
