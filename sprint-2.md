@@ -6,7 +6,7 @@
 
 ## Video del sprint
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ID_DEL_VIDEO"
+<iframe width="560" height="315" src="https://youtu.be/xHclSj7Gzrg"
  title="Sprint 2" frameborder="0" allowfullscreen></iframe>
 
 
