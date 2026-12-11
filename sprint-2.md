@@ -180,7 +180,7 @@ rm -rf ~/pruebas_script
 ```
 Se crea el archivo del `.desktop` con `nano` y se le da permisos `chmod +x` luego se uso `ls ~` para ver el nombre de la carpeta del escritorio luego se copio al escritorio el lanzador con `cp ~`  y se le da permisos `chmod +x` para por ultimo borrar la carpeta de prueba con `rm -rf ~/pruebas_script ` como se puede apreciar a continuacion.
 
-![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/sprint-2/img/sprint-2/img/zorin/creacion%20de%20.desktop.png)
+![Creación del archivo .desktop](sprint-2/img/sprint-2/img/zorin/sprint-2/img/sprint-2/img/zorin/creacionde.desktop.png)
 
 Se muestra el icono del ejecutable en el escritorio despues de la ejecución de los anteriores comandos
 
