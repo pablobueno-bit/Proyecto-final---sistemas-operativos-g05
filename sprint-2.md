@@ -161,7 +161,7 @@ bash -n ~/organizar_archivos.sh
 
 Se crea el archivo `.sh` del script con `nano ~/organizar_archivos.sh` y se le otorgan permisos con `chmod` y `bash` revisa que no haya errrores de escritura y por ultimo se verifica que que el script funcione con `~/organizar_archivos.sh`
 
-![Creación y permisos del script en VM gráfica](sprint-2/img/sprint-2/img/zorin/creacion%20y%20persmisos%20para%20el%20scrip%20VM%20grafica.png)
+![Creación y permisos del script en VM gráfica](sprint-2/img/sprint-2/img/zorin/creacion%20y%20permisos%20para%20el%20scrip%20VM%20grafica.png)
 
 ```bash
 # Para la creación del archivo del .desktop 
