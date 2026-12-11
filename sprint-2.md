@@ -360,7 +360,7 @@ cat ~/codigo_sprint2.txt && date
 ```
 Se guardo en cada VM el código del grupo para el sprint 2
 
-![codigo_sprint2.txt con cat y date](sprint-2/img/se_guardo_codigo-grupo_enVM.png)
+![codigo_sprint2.txt con cat y date](sprint-2/img/sprint-2/img/zorin/se_guardo_codigo-grupo_enVM.png)
 
 ## Errores y soluciones
 
