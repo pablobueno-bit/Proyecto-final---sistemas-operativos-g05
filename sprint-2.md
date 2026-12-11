@@ -9,6 +9,9 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ID_DEL_VIDEO"
  title="Sprint 2" frameborder="0" allowfullscreen></iframe>
 
+
+- **Scripts del Sprint 2:** [Ver carpeta de scripts en el repositorio](sprint-2/scripts)
+
 ## 1. Usuarios y grupo
 
 **Qué hicimos:** Un usuario por integrante y un usuario invitado, el grupo `proyecto` y la carpeta `/srv/proyecto`: el grupo lee y escribe, los demás no entran.
