@@ -13,16 +13,24 @@
 
 ## 1. Contenedores, imágenes personalizadas y volúmenes (Docker)
 
-**Qué hicimos:** [construcción de imagen propia con `Dockerfile`, persistencia de datos con volúmenes y comunicación entre contenedores].
+**Qué hicimos:** Construimos una imagen personalizada con `Dockerfile` partiendo de la imagen base asignada en Fedora Server, instalando `git`, `curl`, un editor y un compilador con `dnf`, creando un usuario sin permisos de administrador y comentando cada instrucción del `Dockerfile`; además probamos el ciclo de vida del contenedor interactivo y el uso de volúmenes para persistir datos.
 
 ```bash
+cat Dockerfile
 docker build -t app-g05:v1 .
+docker images
+docker run -it --name cont-g05 app-g05:v1 bash
+docker ps -a
+docker exec cont-g05 whoami
+docker logs cont-g05
+docker inspect cont-g05
+docker stop cont-g05
+docker rm cont-g05
 docker volume create datos_g05
 docker run -d --name web-g05 -p 8081:80 -v datos_g05:/usr/share/nginx/html app-g05:v1
 docker ps
 docker volume ls
 date
-```
 
 ![Construcción de imagen y contenedor](img/s3-docker-build.png)
 ![Volúmenes y contenedor activo](img/s3-docker-volumen.png)
