@@ -2,128 +2,163 @@
 
 # Sprint 3 · Contenedores y Orquestación (Kubernetes)
 
-**Grupo 5** · VM consola `g05-consola` (Fedora Server) · VM gráfica `g05-grafica` (Zorin OS)
+**Grupo 5** · VM consola `g05-consola` (Fedora Server, `192.168.56.102`) · VM gráfica `g05-grafica` (Zorin OS) · Imagen base del contenedor: **Ubuntu 24.04 LTS**
 
 ## Video del sprint
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ID_DEL_VIDEO"
- title="Sprint 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+ title="Sprint 3 - Grupo 5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 [Ver video en YouTube](https://youtu.be/ID_DEL_VIDEO)
 
-## 1. Contenedores, imágenes personalizadas y volúmenes (Docker)
+---
 
-**Qué hicimos:** Construimos una imagen personalizada con `Dockerfile` partiendo de la imagen base asignada en Fedora Server, instalando `git`, `curl`, un editor y un compilador con `dnf`, creando un usuario sin permisos de administrador y comentando cada instrucción del `Dockerfile`; además probamos el ciclo de vida del contenedor interactivo y el uso de volúmenes para persistir datos.
+## 1. Construcción de imagen personalizada (`Dockerfile`)
+
+**Qué hicimos:** En `g05-consola` (Fedora Server) creamos un `Dockerfile` basado en la imagen oficial `ubuntu:24.04` asignada al Grupo 5. Aunque el servidor anfitrión usa `dnf`, dentro del contenedor se utilizó `apt-get` para instalar `git`, `curl`, `nano` y `gcc`, limpiando la caché al finalizar. Además, creamos el usuario sin privilegios `pablo` (sin forzar UID `1000` porque `ubuntu:24.04` ya lo reserva para el usuario `ubuntu`) y lo configuramos con `USER` y `WORKDIR`.
+
+- **Archivo en el repositorio:** [`Dockerfile`](Dockerfile)
 
 ```bash
+cd ~/sprint3-g05
 cat Dockerfile
-docker build -t app-g05:v1 .
+docker build -t pablo02340/g05-ubuntu:1.0 .
+docker images && date
+```
+
+![Construcción de la imagen y listado con docker images](img/s3-docker-build.png)
+
+**Explicación:** Fijamos una etiqueta LTS (`ubuntu:24.04`) para asegurar reproducibilidad. Usar un usuario no administrador (`pablo`) reduce el riesgo de seguridad frente a ejecutar procesos como `root` dentro del contenedor, y agrupar los comandos en un solo `RUN` limpiando `/var/lib/apt/lists/*` disminuye el tamaño final de la imagen.
+
+---
+
+## 2. Ciclo de vida del contenedor (7 comandos de Docker)
+
+**Qué hicimos:** Probamos los siete comandos fundamentales de gestión de contenedores sobre nuestra imagen personalizada (`run`, `ps`, `exec`, `logs`, `inspect`, `stop` y `rm`), validando que el contenedor se ejecuta con el usuario `pablo` y con las cuatro herramientas operativas.
+
+```bash
+docker run -it --name g05-contenedor pablo02340/g05-ubuntu:1.0
+# Dentro del contenedor: whoami && id && git --version && curl --version | head -n 1 && gcc --version | head -n 1 && nano --version | head -n 1 && exit
+
+docker ps -a && docker start g05-contenedor && docker ps && date
+docker exec -it g05-contenedor bash
+# Dentro del contenedor: whoami && cat /etc/os-release | head -n 5 && date && exit
+
+docker logs g05-contenedor && date
+docker inspect --format 'Estado={{.State.Status}} ExitCode={{.State.ExitCode}} LogPath={{.LogPath}}' g05-contenedor && date
+docker stop g05-contenedor && docker ps -a && date
+docker rm g05-contenedor && docker ps -a && date
+```
+
+![Pruebas de docker run, ps y exec](img/s3-docker-run-exec.png)
+![Pruebas de docker logs, inspect, stop y rm](img/s3-docker-ciclo.png)
+
+**Explicación de cada comando:**
+- **`docker run`**: Crea e inicia un nuevo contenedor a partir de la imagen (`-it` abre una terminal interactiva).
+- **`docker ps` / `docker ps -a`**: Lista los contenedores en ejecución (`ps`) o todos, incluidos los detenidos (`ps -a`).
+- **`docker exec`**: Ejecuta un proceso adicional (como `bash`) dentro de un contenedor que ya está corriendo.
+- **`docker logs`**: Muestra la salida estándar y de error generada por el proceso principal del contenedor.
+- **`docker inspect`**: Devuelve los metadatos en formato JSON (estado, código de salida, red y ruta de logs en `/var/lib/docker/`).
+- **`docker stop`**: Detiene un contenedor en ejecución enviando primero `SIGTERM` y luego `SIGKILL` si no responde.
+- **`docker rm`**: Elimina un contenedor detenido del sistema y libera su nombre y capa escribible.
+
+---
+
+## 3. Publicación y validación en Docker Hub
+
+**Qué hicimos:** Iniciamos sesión en Docker Hub usando un *Personal Access Token* (sin exponer credenciales en archivos ni capturas), subimos la imagen pública `pablo02340/g05-ubuntu:1.0`, documentamos su README en la web, eliminamos la copia local con `docker rmi`, comprobamos la descarga desde el registro con `docker pull` y cerramos sesión con `docker logout`.
+
+- **Repositorio público en Docker Hub:** [https://hub.docker.com/r/pablo02340/g05-ubuntu](https://hub.docker.com/r/pablo02340/g05-ubuntu)
+
+```bash
+docker login -u pablo02340
+docker push pablo02340/g05-ubuntu:1.0 && date
+
+docker rmi pablo02340/g05-ubuntu:1.0
 docker images
-docker run -it --name cont-g05 app-g05:v1 bash
-docker ps -a
-docker exec cont-g05 whoami
-docker logs cont-g05
-docker inspect cont-g05
-docker stop cont-g05
-docker rm cont-g05
-docker volume create datos_g05
-docker run -d --name web-g05 -p 8081:80 -v datos_g05:/usr/share/nginx/html app-g05:v1
-docker ps
-docker volume ls
-date
-
-![Construcción de imagen y contenedor](img/s3-docker-build.png)
-![Volúmenes y contenedor activo](img/s3-docker-volumen.png)
-
-**Explicación:** [qué hace el `Dockerfile`, por qué usamos un volumen para persistir datos aunque el contenedor se elimine y qué puertos se expusieron].
-
-## 2. Despliegue multicontenedor con Docker Compose
-
-**Qué hicimos:** [orquestación de dos o más servicios —por ejemplo aplicación web y base de datos— mediante `docker-compose.yml` en una red aislada].
-
-```bash
-docker compose up -d
-docker compose ps
-docker network ls
-curl -I http://localhost:8081
-date
+docker pull pablo02340/g05-ubuntu:1.0
+docker images && date
+docker logout
 ```
 
-![Servicios activos con Docker Compose](img/s3-compose.png)
+![Publicación en Docker Hub con README público](img/s3-dockerhub-web.png)
+![Validación de push, rmi y pull](img/s3-docker-push-pull.png)
 
-**Explicación:** [cómo se comunican los servicios por nombre dentro de la red de Compose y qué ventajas tiene frente a ejecutar cada `docker run` por separado].
+**Explicación:** Publicar la imagen en un repositorio público permite que cualquier nodo —incluido nuestro clúster de Kubernetes— la descargue sin depender de archivos locales. Borrarla localmente con `rmi` y volverla a bajar con `pull` verifica que el artefacto remoto funciona de forma independiente.
 
-## 3. Clúster de Kubernetes (Instalación y verificación)
+---
 
-**Qué hicimos:** [instalación y arranque del clúster local —Minikube / K3s / Kind— y verificación de nodos y componentes del sistema].
+## 4. Clúster de Kubernetes con Minikube
 
-```bash
-kubectl version --client
-kubectl cluster-info
-kubectl get nodes -o wide
-kubectl get pods -A
-date
-```
-
-![Estado del clúster y nodos](img/s3-k8s-nodos.png)
-
-**Explicación:** [qué componente actúa como plano de control y nodo trabajador, y el estado `Ready` del clúster].
-
-## 4. Deployments, Pods y réplicas en Kubernetes
-
-**Qué hicimos:** [creación de un `Deployment` con múltiples réplicas, verificación de Pods y prueba de autorrecuperación (self-healing) al eliminar un Pod].
+**Qué hicimos:** Asignamos **3 GB de RAM y 2 CPU** a `g05-consola` en VirtualBox, instalamos Minikube y levantamos un clúster local usando el driver de Docker (`--driver=docker`) desde el usuario normal `pablo` (sin `sudo`). Verificamos el estado del nodo y el espacio en `/var`.
 
 ```bash
-kubectl apply -f deployment.yaml
-kubectl get deployments
-kubectl get pods -o wide
-kubectl delete pod NOMBRE_DEL_POD
-kubectl get pods
-date
+minikube version
+minikube start --driver=docker
+minikube kubectl -- get nodes && df -h /var && docker system df && date
 ```
 
-![Deployment y réplicas activas](img/s3-k8s-deployment.png)
-![Autorrecuperación tras borrar un Pod](img/s3-k8s-selfhealing.png)
+![Estado del nodo Minikube y uso de disco](img/s3-k8s-nodos.png)
 
-**Explicación:** [diferencia entre un Pod y un Deployment, y por qué Kubernetes levanta automáticamente un Pod nuevo al borrar uno existente].
+**Explicación:** En Minikube un único nodo virtual actúa simultáneamente como plano de control (`control-plane`) y nodo trabajador. Cuando `get nodes` reporta `Ready`, el clúster está listo para recibir manifiestos y programar Pods.
 
-## 5. Servicios y exposición de la aplicación (Service / NodePort)
+---
 
-**Qué hicimos:** [exposición del Deployment mediante un recurso `Service` (`NodePort` o `ClusterIP`) y prueba de acceso HTTP].
+## 5. Deployment, Pods y validación interna
+
+**Qué hicimos:** Creamos el manifiesto `g05-deployment.yaml` apuntando a nuestra imagen pública `pablo02340/g05-ubuntu:1.0` con **2 réplicas** y el comando `["sleep", "infinity"]` para mantener los contenedores activos. Luego ingresamos a uno de los Pods con `exec` para confirmar el usuario no administrador (`pablo`) y las herramientas instaladas.
+
+- **Manifiesto en el repositorio:** [`g05-deployment.yaml`](g05-deployment.yaml)
 
 ```bash
-kubectl apply -f service.yaml
-kubectl get services
-curl -I http://IP_DEL_NODO:PUERTO_NODEPORT
-date
+minikube kubectl -- apply -f ~/sprint3-g05/g05-deployment.yaml
+minikube kubectl -- get pods -o wide && date
+minikube kubectl -- exec -it NOMBRE_DEL_POD -- bash
+# Dentro del pod: whoami && id && git --version && gcc --version | head -n 1 && date && exit
 ```
 
-![Servicio activo y respuesta HTTP](img/s3-k8s-service.png)
+![Deployment aplicado y 2 Pods en estado Running](img/s3-k8s-deployment.png)
+![Validación dentro del Pod con exec](img/s3-k8s-exec.png)
 
-**Explicación:** [por qué se necesita un `Service` si las IPs de los Pods cambian cada vez que se recrean].
+**Explicación:** Un **Pod** es la unidad mínima ejecutable en Kubernetes, mientras que un **Deployment** declara el estado deseado (imagen, comando y número de réplicas). Se agregó `sleep infinity` porque la imagen base no ejecuta un demonio persistente y, sin un proceso continuo, los Pods terminarían entrando en `CrashLoopBackOff`.
 
-## 6. Escalado y actualización (Rollout)
+---
 
-**Qué hicimos:** [escalado horizontal de réplicas y actualización de versión de la imagen sin caída del servicio].
+## 6. Escalado a 4 réplicas y autorrecuperación (Self-Healing)
+
+**Qué hicimos:** Escalamos el Deployment `g05-app` de 2 a **4 réplicas**, eliminamos manualmente uno de los Pods activos y verificamos que Kubernetes recreó uno nuevo automáticamente.
 
 ```bash
-kubectl scale deployment app-g05 --replicas=4
-kubectl get pods
-kubectl set image deployment/app-g05 contenedor=nginx:alpine
-kubectl rollout status deployment/app-g05
-date
+minikube kubectl -- scale deployment g05-app --replicas=4
+minikube kubectl -- get pods && date
+
+minikube kubectl -- delete $(minikube kubectl -- get pods -o name | head -1)
+minikube kubectl -- get pods && date
 ```
 
-![Escalado y rollout completado](img/s3-k8s-escalado.png)
+![Escalado a 4 Pods y autorrecuperación tras eliminar un Pod](img/s3-k8s-selfhealing.png)
 
-**Explicación:** [cómo distribuye Kubernetes la carga entre las nuevas réplicas y cómo gestiona la actualización progresiva].
+**Explicación:** El controlador **ReplicaSet** gestionado por el Deployment `g05-app` supervisa continuamente cuántos Pods coinciden con la etiqueta `app: g05-app`. Al borrar uno y quedar solo 3 frente a las 4 réplicas declaradas, el ReplicaSet crea inmediatamente un Pod nuevo (con otro sufijo aleatorio y menor `AGE`) para restaurar el estado deseado.
 
-## Código del sprint
+---
 
-![codigo_sprint3.txt con cat y date](img/s3-codigo.png)
+## 7. Código del sprint (`NN05-PJQ8`)
 
-## Errores y soluciones
+Se registró el código `NN05-PJQ8` en `~/codigo_sprint3.txt` en ambas máquinas virtuales (`g05-consola` y `g05-grafica`) y se mostró en pantalla junto con `date`.
+
+```bash
+cat ~/codigo_sprint3.txt && date
+```
+
+![Código del sprint en g05-consola](img/s3-codigo-consola.png)
+![Código del sprint en g05-grafica](img/s3-codigo-grafica.png)
+
+---
+
+## 8. Errores y soluciones
 
 | Error | Causa | Solución |
 |---|---|---|
-| [ ] | [ ] | [ ] |
+| Conflicto al crear usuario con UID `1000` en `ubuntu:24.04` | La imagen oficial `ubuntu:24.04` ya trae un usuario `ubuntu` con UID `1000`. | Crear el usuario con `useradd -m -s /bin/bash pablo` sin el parámetro `-u 1000`. |
+| Aviso de memoria al iniciar `minikube start` con 3 GB | Con 3072 MB de RAM Minikube advierte que queda poco margen para el sistema anfitrión. | Verificar que la salida finalice en `Done!` y el nodo pase a `Ready`; mantener `g05-grafica` apagada durante las pruebas si el host tiene 8 GB de RAM. |
+| Demora (~30 s) al eliminar un Pod con `kubectl delete` | El proceso `sleep infinity` (PID 1) ignora la señal `SIGTERM` inicial hasta que expira el tiempo de gracia. | Esperar el cierre forzado de Kubernetes y confirmar el nuevo Pod con `minikube kubectl -- get pods`. |
