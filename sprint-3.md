@@ -61,13 +61,15 @@ cat Dockerfile
 #crear la imagen
 docker build -t pablo02340/g05-ubuntu:1.0 .
 docker images && date
+
+#Aclaracion: el Dockerfile es el que instala las herramientas u actualiza
 ```
 
 Se ejecuta `ssh` para volver a g05-consola y luego se usa el `mkdir` para crear la carpeta sprint3-g05 dentro de la carpeta personal (/home/pablo). La opción -p evita errores si la carpeta ya existe. Se usa nano para crear el Dockerfile y luego se verifica permisos con `ls -la` y se revisa el contenido con `cat`.
 
 ![Carpeta dedicada y Dockerfile creado]({{ img }}carpeta%20decicada%20y%20Dockerfile%20creado.png)
 
-A continuacion con `docker build` le ordena a Docker leer el Dockerfile y ensamblar la imagen capa por capa. -t (tag / etiqueta): asigna nombre y versión a la imagen resultante donde `g05-ubuntu` es nombre del repositorio/imagen. y  `1.0` es la etiqueta de versión. Luego ejecuto `docker images && date` que muestra la imagen creada correctamente y la fecha en que fue tomada la evidencia.
+A continuacion con `docker build` le ordena a Docker leer el Dockerfile `(el cual con RUN apt-get update && apt-get install se instalan git, curl, nano, gcc)`y ensamblar la imagen capa por capa. -t (tag / etiqueta): asigna nombre y versión a la imagen resultante donde `g05-ubuntu` es nombre del repositorio/imagen. y  `1.0` es la etiqueta de versión. Luego ejecuto `docker images && date` que muestra la imagen creada correctamente y la fecha en que fue tomada la evidencia.
 
 ![Construcción de la imagen y verificación con docker images]({{ img }}crear%20imagen%20y%20verificacion.png)
 
