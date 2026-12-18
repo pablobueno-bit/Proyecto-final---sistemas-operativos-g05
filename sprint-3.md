@@ -20,13 +20,26 @@
 **Qué hicimos:** Asignamos **3 GB de RAM y 2 CPU** a `g05-consola` (Fedora Server) en VirtualBox, verificamos el espacio libre en `/var` y el funcionamiento de Docker sin `sudo` con el usuario `pablo`. Además, guardamos y comprobamos el código del Sprint 3 (`NN05-PJQ8`) en `~/codigo_sprint3.txt` en ambas máquinas virtuales (`g05-consola` y `g05-grafica`).
 
 ```bash
+ssh pablo@192.168.56.102
 nproc && free -h && df -h /var && docker ps && date
-echo "NN05-PJQ8" > ~/codigo_sprint3.txt && cat ~/codigo_sprint3.txt && date
+echo "NN05-PJQ8" > ~/codigo_sprint3.txt && 
+cat ~/codigo_sprint3.txt && date
 ```
 
+ se ejecuto `ssh` para ingresar a la VM g05-consola  y luego se verifico  el espacio libre y docker con `nproc && free -h && df -h /var && docker ps && date` para luego guardar y comprobar el código del sprint-3 en g05 consola.
+
 ![Verificación de recursos, espacio en /var y Docker en g05-consola]({{ img }}Shh_y guardado_del_codigo_sprin3_en_consola.png)
-![Código del sprint NN05-PJQ8 en g05-consola]({{ img }}cat_codigo_consola_por_ssh.png)
+
+se ejecuto `exit` para proceder a guardar también el código en g05-grafica con el mismo comando de `echo "NN05-PJQ8` y que aparesca como en la anterior imagen con `cat`
+
 ![Salida de consola y guardado del código en g05-grafica]({{ img }}exit%20en%20consola%20y%20guardado%20de%20codigo%20sprint%203%20en%20grafica.png)
+
+Realizo una segunda verificacion para asegurarse que quedo guardado usando solamente `cat` para g05-consola
+
+![Código del sprint NN05-PJQ8 en g05-consola]({{ img }}cat_codigo_consola_por_ssh.png)
+
+Realizo una segunda verificacion para asegurarse que quedo guardado usando solamente `cat` para g05-grafica
+
 ![Código del sprint NN05-PJQ8 en g05-grafica]({{ img }}cat_codigo_grafica.png)
 
 ---
@@ -44,7 +57,12 @@ docker build -t pablo02340/g05-ubuntu:1.0 .
 docker images && date
 ```
 
+
+
 ![Carpeta dedicada y Dockerfile creado]({{ img }}carpeta%20decicada%20y%20Dockerfile%20creado.png)
+
+
+
 ![Construcción de la imagen y verificación con docker images]({{ img }}crear%20imagen%20y%20verificacion.png)
 
 **Explicación:** Fijamos una etiqueta LTS (`ubuntu:24.04`) para asegurar reproducibilidad. Usar un usuario no administrador (`pablo`) reduce el riesgo de seguridad frente a ejecutar procesos como `root` dentro del contenedor, y agrupar los comandos en un solo `RUN` limpiando `/var/lib/apt/lists/*` disminuye el tamaño final de la imagen.
