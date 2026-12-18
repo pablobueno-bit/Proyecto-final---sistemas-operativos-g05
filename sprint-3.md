@@ -97,11 +97,28 @@ docker rm g05-contenedor && docker ps -a && date
 ```
 {% endraw %}
 
+Este comando `docker run -it --name` crea un contenedor nuevo a partir de la imagen y ejecuta su proceso principal y se ingresa en Ubuntu y se ejecutaron las pruebas con `whoami && id` y `git ---version y demas herramientas` como se puede verificar en la siguiente imagen para luego usar exit y salir de Ubuntu.
+
 ![Prueba de los 7 comandos obligatorios del contenedor]({{ img }}Probar%20los%207%20comandos%20obligatorios%20del%20contenedor.png)
+
+En esta siguiente imagen docker ps -a (--all) lista todos los contenedores, incluidos los detenidos. g05-contenedor con estado Exited (0) (el 0 significa que salió sin errores). `docker start g05-contenedor` vuelve a arrancar el mismo contenedor en segundo plano. Como fue creado con `-it`, su bash queda vivo esperando en segundo plano. docker ps `(sin -a)` muestra únicamente los contenedores que están corriendo ahora mismo. Luego aparece g05-contenedor en estado Up X seconds.
+
 ![Comandos del 2 al 4 (ps, start y exec)]({{ img }}PUNTO%203%20del%202%20al%204%20de%20los%207%20comandos.png)
+
+En la máquina g05-consola se ejecutó el comando docker inspect g05-contenedor | head -n 45 && date desde el directorio ~/sprint3-g05 para inspeccionar los metadatos en formato JSON del contenedor /g05-contenedor antes de detenerlo y eliminarlo. En la salida se verificaron sus detalles principales de configuración y ejecución, como el identificador del contenedor, el proceso inicial `(bash)`, el estado activo `(running con ExitCode: 0)`, la plataforma (linux), el controlador de almacenamiento `overlayfs)` y la ruta del archivo de registros `(LogPath)` en `/var/lib/docker/containers/`
+
 ![Inspección de metadatos con docker inspect]({{ img }}punto_3_inpeccionar_metadatos.png)
+
+Aquí se muestra la finalización del comando o mejor dicho la salida completa 
+
 ![Inspección de metadatos con docker inspect (parte 2)]({{ img }}punto_3_inpeccionar_metadatos2.png)
+
+En la máquina g05-consola se ejecutó el comando `docker inspect --format 'Estado` desde ~/sprint3-g05 para consultar de forma puntual los metadatos clave del contenedor. Además de la parte final de la configuración en JSON `(con modo de red bridge y registros tipo json-file)`, la salida filtrada confirmó que /g05-contenedor se encontraba en estado running, con código de salida 0 y su archivo de logs ubicado en `/var/lib/docker/containers/`.
+
 ![Salida de docker inspect]({{ img }}punto_docker_inspec.png)
+
+En la máquina `g05-consola` se ejecutó primero el comando `docker stop g05-contenedor && docker ps -a && date` desde `~/sprint3-g05` para detener el contenedor, confirmando en la lista que pasó al estado Exited (137). A continuación, se ejecutó `docker rm g05-contenedor && docker ps -a && date` para eliminarlo por completo, verificando que g05-contenedor dejó de aparecer en `docker ps -a` y que únicamente permanecieron los contenedores de prueba hello-world previos.
+
 ![Detención y eliminación del contenedor]({{ img }}detener_y_eliminar_el_contenedor.png)
 
 **Explicación de cada comando:**
@@ -132,12 +149,30 @@ docker images && date
 docker logout
 ```
 
+Ingrece a mi docker y realice la creacion del token donde luego de crearse obtuve el `docker login -u pablo02340` y el `dckr_pat_xVHbTm4Qh` el cual pondré aquí incompleto solo por precaución.  
+
 ![Creación del token de acceso]({{ img }}creacion%20del%20token.png)
+
+En g05-consola se verificó la imagen local `(docker images)`, se inició sesión en Docker Hub con `docker login -u pablo02340, confirmando Login Succeeded`y se subió la imagen al repositorio remoto usando `docker push pablo02340/g05-ubuntu:1.0`, completando la carga de todas las capas hasta mostrar su digest: sha256 junto con la fecha de ejecución.
+
 ![Inicio de sesión y subida con docker push]({{ img }}docker_docker_push.png)
+
+Se verifico en configuraciones que el repositorio de la etiqueta fuera publico
+
 ![Verificación pública del repositorio]({{ img }}verificacion_publica_del_repo.png)
+
+Verificación de la creacion de la etiqueta `1.0` correctamente de `g05 Ubuntu`
+
 ![Etiqueta de la imagen en Docker]({{ img }}etiqueta_docker.png)
+
+Revisión basica del repositorio de la etiqueta en docker (en el video ya se muestra con descripción y resumen).
+
 ![Evidencia del punto 4, Docker y etiqueta]({{ img }}evidencia_punto_4_docker_y_etiqueta.png)
+
+En g05-consola se eliminó la imagen local usando `docker rmi pablo02340/g05-ubuntu:1.0`, se confirmó su ausencia con docker images (solo quedó hello-world:latest) y luego se volvió a descargar desde Docker Hub con `docker pull pablo02340/g05-ubuntu:1.0`, verificando nuevamente su presencia local y la fecha con `docker images && date`.
+
 ![Descarga y eliminación de la imagen de Docker]({{ img }}descargar_y_eliminar_dockerimagen.png)
+
 
 **Explicación:** Publicar la imagen en un repositorio público permite que cualquier nodo —incluido nuestro clúster de Kubernetes— la descargue sin depender de archivos locales. Borrarla localmente con `rmi` y volverla a bajar con `pull` verifica que el artefacto remoto funciona de forma independiente.
 
@@ -154,11 +189,29 @@ minikube kubectl -- get nodes && df -h /var && docker system df && date
 ```
 
 ![Instalación de Kubernetes y Minikube]({{ img }}instalacion%20de%20kuber.png)
+
+
+
 ![Arranque del clúster con minikube start (driver 1)]({{ img }}minikube_start_driver1.png)
+
+
+
 ![Arranque del clúster con minikube start (driver 2)]({{ img }}minikube_star_driver2.png)
+
+
+
 ![Variables de Minikube]({{ img }}minikube_var.png)
+
+
+
 ![Estado del nodo Minikube y variables]({{ img }}minikube_get_nodes_y_var.png)
+
+
+
 ![Conexión SSH desde PowerShell y minikube start]({{ img }}ssh_powershell_minikube_star.png)
+
+
+
 ![Conexión SSH desde PowerShell y minikube start (parte 2)]({{ img }}ssh_powershell_minikube_star2.png)
 
 **Explicación:** En Minikube un único nodo virtual actúa simultáneamente como plano de control (`control-plane`) y nodo trabajador. Cuando `get nodes` reporta `Ready`, el clúster está listo para recibir manifiestos y programar Pods.
