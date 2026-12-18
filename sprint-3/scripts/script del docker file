@@ -1,0 +1,26 @@
+# Imagen base oficial Ubuntu LTS asignada al Grupo 5
+FROM ubuntu:24.04
+
+# Desactiva preguntas interactivas durante la instalacion de paquetes
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Actualiza indices, instala las 4 herramientas requeridas y limpia la cache de apt
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    nano \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Crea un usuario normal con su directorio home y shell bash
+RUN useradd -m -s /bin/bash pablo
+
+# Define que el contenedor se ejecute con el usuario sin privilegios
+USER pablo
+
+# Establece el directorio inicial al entrar al contenedor
+WORKDIR /home/pablo
+
+# Comando por defecto al iniciar el contenedor de forma interactiva
+CMD ["bash"]
+
