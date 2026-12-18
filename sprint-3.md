@@ -6,14 +6,22 @@
 
 **Grupo 5** · VM consola `g05-consola` (Fedora Server, `192.168.56.102`) · VM gráfica `g05-grafica` (Zorin OS) · Imagen base del contenedor: **Ubuntu 24.04 LTS**
 
-## Video del sprint
+## Video del sprint 3
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ID_DEL_VIDEO"
- title="Sprint 3 - Grupo 5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:100%;">
+  <iframe
+    style="position:absolute; top:0; left:0; width:100%; height:100%;"
+    src="https://www.youtube.com/embed/S9W0jUBZaj8"
+    title="Sprint 3 - Grupo 5"
+    frameborder="0"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
+</div>
 
 [Ver video en YouTube](https://www.youtube.com/watch?v=S9W0jUBZaj8)
-
----
 
 ## 1. Preparación de recursos y código del sprint (`NN05-PJQ8`)
 
