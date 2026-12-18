@@ -26,7 +26,7 @@ docker build -t pablo02340/g05-ubuntu:1.0 .
 docker images && date
 ```
 
-![Construcción de la imagen y listado con docker images](img/s3-docker-build.png)
+![Construcción de la imagen y listado con docker images](img/s3-03-docker-build.png)
 
 **Explicación:** Fijamos una etiqueta LTS (`ubuntu:24.04`) para asegurar reproducibilidad. Usar un usuario no administrador (`pablo`) reduce el riesgo de seguridad frente a ejecutar procesos como `root` dentro del contenedor, y agrupar los comandos en un solo `RUN` limpiando `/var/lib/apt/lists/*` disminuye el tamaño final de la imagen.
 
@@ -50,8 +50,10 @@ docker stop g05-contenedor && docker ps -a && date
 docker rm g05-contenedor && docker ps -a && date
 ```
 
-![Pruebas de docker run, ps y exec](img/s3-docker-run-exec.png)
-![Pruebas de docker logs, inspect, stop y rm](img/s3-docker-ciclo.png)
+![Ejecución con docker run y verificación de herramientas](img/s3-04-docker-run-herramientas.png)
+![Pruebas de docker ps y docker exec](img/s3-05-docker-ps-exec.png)
+![Pruebas de docker logs y docker inspect](img/s3-06-docker-logs-inspect.png)
+![Detención y eliminación con docker stop y docker rm](img/s3-07-docker-stop-rm.png)
 
 **Explicación de cada comando:**
 - **`docker run`**: Crea e inicia un nuevo contenedor a partir de la imagen (`-it` abre una terminal interactiva).
@@ -81,8 +83,9 @@ docker images && date
 docker logout
 ```
 
-![Publicación en Docker Hub con README público](img/s3-dockerhub-web.png)
-![Validación de push, rmi y pull](img/s3-docker-push-pull.png)
+![Inicio de sesión y subida con docker push](img/s3-08-docker-push.png)
+![Publicación en Docker Hub con README público](img/s3-09-dockerhub-web.png)
+![Validación de docker rmi, docker pull y docker logout](img/s3-10-docker-rmi-pull-logout.png)
 
 **Explicación:** Publicar la imagen en un repositorio público permite que cualquier nodo —incluido nuestro clúster de Kubernetes— la descargue sin depender de archivos locales. Borrarla localmente con `rmi` y volverla a bajar con `pull` verifica que el artefacto remoto funciona de forma independiente.
 
@@ -98,7 +101,7 @@ minikube start --driver=docker
 minikube kubectl -- get nodes && df -h /var && docker system df && date
 ```
 
-![Estado del nodo Minikube y uso de disco](img/s3-k8s-nodos.png)
+![Estado del nodo Minikube y uso de disco](img/s3-11-minikube-nodos.png)
 
 **Explicación:** En Minikube un único nodo virtual actúa simultáneamente como plano de control (`control-plane`) y nodo trabajador. Cuando `get nodes` reporta `Ready`, el clúster está listo para recibir manifiestos y programar Pods.
 
@@ -117,8 +120,8 @@ minikube kubectl -- exec -it NOMBRE_DEL_POD -- bash
 # Dentro del pod: whoami && id && git --version && gcc --version | head -n 1 && date && exit
 ```
 
-![Deployment aplicado y 2 Pods en estado Running](img/s3-k8s-deployment.png)
-![Validación dentro del Pod con exec](img/s3-k8s-exec.png)
+![Deployment aplicado y 2 Pods en estado Running](img/s3-12-k8s-deployment-pods.png)
+![Validación dentro del Pod con exec](img/s3-13-k8s-pod-exec.png)
 
 **Explicación:** Un **Pod** es la unidad mínima ejecutable en Kubernetes, mientras que un **Deployment** declara el estado deseado (imagen, comando y número de réplicas). Se agregó `sleep infinity` porque la imagen base no ejecuta un demonio persistente y, sin un proceso continuo, los Pods terminarían entrando en `CrashLoopBackOff`.
 
@@ -136,7 +139,7 @@ minikube kubectl -- delete $(minikube kubectl -- get pods -o name | head -1)
 minikube kubectl -- get pods && date
 ```
 
-![Escalado a 4 Pods y autorrecuperación tras eliminar un Pod](img/s3-k8s-selfhealing.png)
+![Escalado a 4 Pods y autorrecuperación tras eliminar un Pod](img/s3-14-k8s-scale-delete.png)
 
 **Explicación:** El controlador **ReplicaSet** gestionado por el Deployment `g05-app` supervisa continuamente cuántos Pods coinciden con la etiqueta `app: g05-app`. Al borrar uno y quedar solo 3 frente a las 4 réplicas declaradas, el ReplicaSet crea inmediatamente un Pod nuevo (con otro sufijo aleatorio y menor `AGE`) para restaurar el estado deseado.
 
@@ -150,8 +153,8 @@ Se registró el código `NN05-PJQ8` en `~/codigo_sprint3.txt` en ambas máquinas
 cat ~/codigo_sprint3.txt && date
 ```
 
-![Código del sprint en g05-consola](img/s3-codigo-consola.png)
-![Código del sprint en g05-grafica](img/s3-codigo-grafica.png)
+![Código del sprint en g05-consola](img/s3-01-codigo-consola.png)
+![Código del sprint en g05-grafica](img/s3-02-codigo-grafica.png)
 
 ---
 
