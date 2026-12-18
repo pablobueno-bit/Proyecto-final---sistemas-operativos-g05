@@ -36,6 +36,7 @@ docker images && date
 
 **Qué hicimos:** Probamos los siete comandos fundamentales de gestión de contenedores sobre nuestra imagen personalizada (`run`, `ps`, `exec`, `logs`, `inspect`, `stop` y `rm`), validando que el contenedor se ejecuta con el usuario `pablo` y con las cuatro herramientas operativas.
 
+{% raw %}
 ```bash
 docker run -it --name g05-contenedor pablo02340/g05-ubuntu:1.0
 # Dentro del contenedor: whoami && id && git --version && curl --version | head -n 1 && gcc --version | head -n 1 && nano --version | head -n 1 && exit
@@ -49,6 +50,7 @@ docker inspect --format 'Estado={{.State.Status}} ExitCode={{.State.ExitCode}} L
 docker stop g05-contenedor && docker ps -a && date
 docker rm g05-contenedor && docker ps -a && date
 ```
+{% endraw %}
 
 ![Ejecución con docker run y verificación de herramientas](img/s3-04-docker-run-herramientas.png.png)
 ![Pruebas de docker ps y docker exec](img/s3-05-docker-ps-exec.png.png)
