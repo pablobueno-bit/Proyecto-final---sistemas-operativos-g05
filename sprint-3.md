@@ -187,30 +187,31 @@ minikube version
 minikube start --driver=docker
 minikube kubectl -- get nodes && df -h /var && docker system df && date
 ```
+En g05-consola se descargó e instaló Minikube en `/usr/local/bin/minikube (curl -LO ... && sudo install ...)`, eliminando el archivo temporal, y luego se comprobó su correcta instalación con `minikube version`, confirmando la versión `v1.39.0`.
 
 ![Instalación de Kubernetes y Minikube]({{ img }}instalacion%20de%20kuber.png)
 
-
+Se intento realizar la ejecución de `minikube start --driver=docker` por `ssh` pero debido a las limitaciones del pc al tener las dos VMS abiertas el intento de que arrancara minikube resulto en el mensaje «soft lockup» y «apiserver never reported healthy» significa que la máquina de consola se quedó sin CPU o memoria cuando Minikube intentó arrancar (Se tubo que pedir ayuda del profesor para asegurarse que se deberia hacer).
 
 ![Arranque del clúster con minikube start (driver 1)]({{ img }}minikube_start_driver1.png)
 
-
+Aquí se muestra el resto de la salida del comando cuando fallo
 
 ![Arranque del clúster con minikube start (driver 2)]({{ img }}minikube_star_driver2.png)
 
-
+Se ejecutó el comando `minikube kubectl -- get nodes && df -h /var && docker system df && date` para revisar el estado del nodo de Kubernetes y el uso de espacio en disco antes del despliegue, confirmando el nodo minikube (versión v1.37.0) temporalmente en estado NotReady, un consumo del 33 % en /var (8,1G disponibles de 12G), el resumen de recursos ocupados por Docker (2.351GB en imágenes y 952.1MB en volúmenes) y la fecha de ejecución.
 
 ![Variables de Minikube]({{ img }}minikube_var.png)
 
-
+Se volvió a ejecutar el comando anterior pero en la terminal de powershell, algo curioso en g05-consola, una vez que el clúster pasó de NotReady a Ready (control-plane), el uso en /var subió ligeramente de 4,0G (33 %) a 4,1G (34 %) porque Minikube generó los datos internos, registros y capas del sistema de Kubernetes al completar su arranque, lo cual también incrementó el tamaño del volumen local (de 952.1MB a 1.05GB) y del contenedor activo (de 2.789MB a 3.518MB), mientras las imágenes (2.351GB) y la caché de compilación (463.4MB) permanecieron iguales.
 
 ![Estado del nodo Minikube y variables]({{ img }}minikube_get_nodes_y_var.png)
 
-
+establecí la conexión SSH a g05-consola `(ssh pablo@192.168.56.102)`, se eliminó cualquier rastro del clúster previo (debido al error anteriormente visto) con minikube delete y se volvió a iniciar con `minikube start --driver=docker`. En la salida se observó el arranque con Minikube v1.39.0 sobre Fedora 45 usando 2 CPUs y 2956 MB de RAM, la advertencia por la memoria asignada al nodo, un primer fallo temporal en kubeadm init que Minikube reintenta automáticamente y la generación de los certificados internos para Kubernetes `v1.37.0`.
 
 ![Conexión SSH desde PowerShell y minikube start]({{ img }}ssh_powershell_minikube_star.png)
 
-
+Finaliza la salida del comando siendo esta ves un éxito al no mostrar el error y permitir seguir ejecutando los próximos comandos
 
 ![Conexión SSH desde PowerShell y minikube start (parte 2)]({{ img }}ssh_powershell_minikube_star2.png)
 
@@ -225,6 +226,7 @@ minikube kubectl -- get nodes && df -h /var && docker system df && date
 - **Manifiesto en el repositorio:** [`g05-deployment.yaml`](sprint3-g05/g05-deployment.yaml)
 
 ```bash
+nano ~/sprint3-g05/g05-deployment.yaml
 cat ~/sprint3-g05/g05-deployment.yaml
 minikube kubectl -- apply -f ~/sprint3-g05/g05-deployment.yaml
 minikube kubectl -- get pods -o wide && date
@@ -232,9 +234,19 @@ minikube kubectl -- exec -it NOMBRE_DEL_POD -- bash
 # Dentro del pod: whoami && id && git --version && gcc --version | head -n 1 && date && exit
 ```
 
+ Creo con nano el `g05-deployment.yaml` en `~/sprint3-g05` para despues `minikube kubectl -- apply -f ~/sprint3-g05/g05-deployment.yaml` seguido de `get pods -o wide y date`, creando el despliegue `deployment.apps/g05-app` con dos pods (g05-app-6b7969d6fc-vr7wc y g05-app-6b7969d6fc-x7lwp) que inicialmente aparecieron en estado `Pending (0/1)`. Al repetir la comprobación segundos después, ambos pods ya habían pasado a estado `Running (1/1)` dentro del nodo minikube, con sus respectivas IPs internas 10.244.0.4 y 10.244.0.3.
+
 ![Creación del YAML con nano, minikube y kubectl]({{ img }}nano_crea_yaml_minikube_kubectl.png)
+
+
+
 ![Creación del YAML y revisión con cat]({{ img }}creacion_,yaml_y_revisar_cat.png)
+
+
+
 ![Ingreso al Pod y datos del Pod]({{ img }}ingresar_pod_ver_datos_de_pod.png)
+
+
 
 **Explicación:** Un **Pod** es la unidad mínima ejecutable en Kubernetes, mientras que un **Deployment** declara el estado deseado (imagen, comando y número de réplicas). Se agregó `sleep infinity` porque la imagen base no ejecuta un demonio persistente y, sin un proceso continuo, los Pods terminarían entrando en `CrashLoopBackOff`.
 
@@ -252,7 +264,12 @@ minikube kubectl -- delete $(minikube kubectl -- get pods -o name | head -1)
 minikube kubectl -- get pods && date
 ```
 
+
+
 ![Escalado del Deployment a 4 pods]({{ img }}escalado_a_4_pods.png)
+
+
+
 ![Eliminación de un Pod y verificación de su recreación]({{ img }}eliminar_y_verificar_un_pod.png)
 
 **Explicación:** El controlador **ReplicaSet** gestionado por el Deployment `g05-app` supervisa continuamente cuántos Pods coinciden con la etiqueta `app: g05-app`. Al borrar uno y quedar solo 3 frente a las 4 réplicas declaradas, el ReplicaSet crea inmediatamente un Pod nuevo (con otro sufijo aleatorio y menor `AGE`) para restaurar el estado deseado.
