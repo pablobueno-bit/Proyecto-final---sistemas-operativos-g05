@@ -24,9 +24,9 @@ nproc && free -h && df -h /var && docker ps && date
 echo "NN05-PJQ8" > ~/codigo_sprint3.txt && cat ~/codigo_sprint3.txt && date
 ```
 
-![Conexión SSH y guardado del código en g05-consola]({{ img }}Shh%20y%20guardado%20del%20codigo%20sprin3%20en%20consola.png)
+![Verificación de recursos, espacio en /var y Docker en g05-consola]({{ img }}Shh%20y%20guardado%20del%20codigo%20sprin3%20en%20consola.png)
 ![Código del sprint NN05-PJQ8 en g05-consola]({{ img }}cat_codigo_consola_por_ssh.png)
-![Salida en consola y guardado del código en g05-grafica]({{ img }}sal%20en%20consola%20y%20guardado%20de%20codigo%20sprint%203%20en%20grafica.png)
+![Salida de consola y guardado del código en g05-grafica]({{ img }}exit%20en%20consola%20y%20guardado%20de%20codigo%20sprint%203%20en%20grafica.png)
 ![Código del sprint NN05-PJQ8 en g05-grafica]({{ img }}cat_codigo_grafica.png)
 
 ---
@@ -72,10 +72,11 @@ docker rm g05-contenedor && docker ps -a && date
 {% endraw %}
 
 ![Prueba de los 7 comandos obligatorios del contenedor]({{ img }}Probar%20los%207%20comandos%20obligatorios%20del%20contenedor.png)
-![Punto 3, comandos del 2 al 4]({{ img }}PUNTO%203%20del%202%20al%204%20de%20los%207%20comandos.png)
+![Comandos del 2 al 4 (ps, start y exec)]({{ img }}PUNTO%203%20del%202%20al%204%20de%20los%207%20comandos.png)
 ![Inspección de metadatos con docker inspect]({{ img }}punto_3_inpeccionar_metadatos.png)
 ![Inspección de metadatos con docker inspect (parte 2)]({{ img }}punto_3_inpeccionar_metadatos2.png)
 ![Salida de docker inspect]({{ img }}punto_docker_inspec.png)
+![Detención y eliminación del contenedor]({{ img }}detener_y_eliminar_el_contenedor.png)
 
 **Explicación de cada comando:**
 - **`docker run`**: Crea e inicia un nuevo contenedor a partir de la imagen (`-it` abre una terminal interactiva).
@@ -105,10 +106,12 @@ docker images && date
 docker logout
 ```
 
-![Creación del token de acceso]({{ img }}creaci%C3%B3n%20del%20token.png)
+![Creación del token de acceso]({{ img }}creacion%20del%20token.png)
+![Inicio de sesión y subida con docker push]({{ img }}docker_docker_push.png)
+![Verificación pública del repositorio]({{ img }}verificacion_publica_del_repo.png)
+![Etiqueta de la imagen en Docker]({{ img }}etiqueta_docker.png)
 ![Evidencia del punto 4, Docker y etiqueta]({{ img }}evidencia_punto_4_docker_y_etiqueta.png)
 ![Descarga y eliminación de la imagen de Docker]({{ img }}descargar_y_eliminar_dockerimagen.png)
-![Verificación pública del repositorio]({{ img }}verificaci%C3%B3n_publica_del_repo.png)
 
 **Explicación:** Publicar la imagen en un repositorio público permite que cualquier nodo —incluido nuestro clúster de Kubernetes— la descargue sin depender de archivos locales. Borrarla localmente con `rmi` y volverla a bajar con `pull` verifica que el artefacto remoto funciona de forma independiente.
 
@@ -124,7 +127,7 @@ minikube start --driver=docker
 minikube kubectl -- get nodes && df -h /var && docker system df && date
 ```
 
-![Instalación de Kubernetes y Minikube]({{ img }}instalaci%C3%B3n%20de%20kuber.png)
+![Instalación de Kubernetes y Minikube]({{ img }}instalacion%20de%20kuber.png)
 ![Arranque del clúster con minikube start (driver 1)]({{ img }}minikube_start_driver1.png)
 ![Arranque del clúster con minikube start (driver 2)]({{ img }}minikube_star_driver2.png)
 ![Variables de Minikube]({{ img }}minikube_var.png)
@@ -150,8 +153,8 @@ minikube kubectl -- exec -it NOMBRE_DEL_POD -- bash
 # Dentro del pod: whoami && id && git --version && gcc --version | head -n 1 && date && exit
 ```
 
-![Creación del YAML y revisión con cat]({{ img }}creacion_yaml_y_revisar_cat.png)
 ![Creación del YAML con nano, minikube y kubectl]({{ img }}nano_crea_yaml_minikube_kubectl.png)
+![Creación del YAML y revisión con cat]({{ img }}creacion_,yaml_y_revisar_cat.png)
 ![Ingreso al Pod y datos del Pod]({{ img }}ingresar_pod_ver_datos_de_pod.png)
 
 **Explicación:** Un **Pod** es la unidad mínima ejecutable en Kubernetes, mientras que un **Deployment** declara el estado deseado (imagen, comando y número de réplicas). Se agregó `sleep infinity` porque la imagen base no ejecuta un demonio persistente y, sin un proceso continuo, los Pods terminarían entrando en `CrashLoopBackOff`.
@@ -170,7 +173,8 @@ minikube kubectl -- delete $(minikube kubectl -- get pods -o name | head -1)
 minikube kubectl -- get pods && date
 ```
 
-<!-- Aquí van las capturas del escalado a 4 réplicas y del self-healing (no aparecían en tu lista de archivos) -->
+![Escalado del Deployment a 4 pods]({{ img }}escalado_a_4_pods.png)
+![Eliminación de un Pod y verificación de su recreación]({{ img }}eliminar_y_verificar_un_pod.png)
 
 **Explicación:** El controlador **ReplicaSet** gestionado por el Deployment `g05-app` supervisa continuamente cuántos Pods coinciden con la etiqueta `app: g05-app`. Al borrar uno y quedar solo 3 frente a las 4 réplicas declaradas, el ReplicaSet crea inmediatamente un Pod nuevo (con otro sufijo aleatorio y menor `AGE`) para restaurar el estado deseado.
 
