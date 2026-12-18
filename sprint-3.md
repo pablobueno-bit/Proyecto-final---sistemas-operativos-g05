@@ -24,7 +24,7 @@ nproc && free -h && df -h /var && docker ps && date
 echo "NN05-PJQ8" > ~/codigo_sprint3.txt && cat ~/codigo_sprint3.txt && date
 ```
 
-![Verificación de recursos, espacio en /var y Docker en g05-consola]({{ img }}Shh%20y%20guardado%20del%20codigo%20sprin3%20en%20consola.png)
+![Verificación de recursos, espacio en /var y Docker en g05-consola]({{ img }}Shh_y guardado_del_codigo_sprin3_en_consola.png)
 ![Código del sprint NN05-PJQ8 en g05-consola]({{ img }}cat_codigo_consola_por_ssh.png)
 ![Salida de consola y guardado del código en g05-grafica]({{ img }}exit%20en%20consola%20y%20guardado%20de%20codigo%20sprint%203%20en%20grafica.png)
 ![Código del sprint NN05-PJQ8 en g05-grafica]({{ img }}cat_codigo_grafica.png)
