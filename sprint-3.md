@@ -238,14 +238,9 @@ minikube kubectl -- exec -it NOMBRE_DEL_POD -- bash
 
 ![Creación del YAML con nano, minikube y kubectl]({{ img }}nano_crea_yaml_minikube_kubectl.png)
 
-
-
-![Creación del YAML y revisión con cat]({{ img }}creacion_,yaml_y_revisar_cat.png)
-
-
+En g05-consola se ingresó de forma interactiva al pod mediante `minikube kubectl -- exec -it g05-app-6b7969d6fc-vr7wc -- bash` y se ejecutó `whoami && id && git --version && gcc --version | head -n 1 && date` para validar el entorno interno. La salida confirmó que el contenedor corre con el usuario no administrador pablo (uid=1001, gid=1001), cuenta con git (2.43.0) y gcc (13.3.0 sobre Ubuntu 24.04), y mostró la fecha en UTC (Fri Dec 18 03:18:26 UTC 2026), para luego cerrar la sesión con exit y regresar al nodo anfitrión.
 
 ![Ingreso al Pod y datos del Pod]({{ img }}ingresar_pod_ver_datos_de_pod.png)
-
 
 
 **Explicación:** Un **Pod** es la unidad mínima ejecutable en Kubernetes, mientras que un **Deployment** declara el estado deseado (imagen, comando y número de réplicas). Se agregó `sleep infinity` porque la imagen base no ejecuta un demonio persistente y, sin un proceso continuo, los Pods terminarían entrando en `CrashLoopBackOff`.
@@ -264,11 +259,11 @@ minikube kubectl -- delete $(minikube kubectl -- get pods -o name | head -1)
 minikube kubectl -- get pods && date
 ```
 
-
+se escaló el despliegue a cuatro réplicas mediante `minikube kubectl -- scale deployment g05-app --replicas=4` y se comprobó su estado con `get pods y date`, confirmando la creación de dos pods nuevos `(g05-app-6b7969d6fc-dc484 y g05-app-6b7969d6fc-h29rr, con 84s de antigüedad)` que se sumaron a los dos existentes (vr7wc y x7lwp, con 18m), quedando los cuatro en estado Running `(1/1)` sin reinicios.
 
 ![Escalado del Deployment a 4 pods]({{ img }}escalado_a_4_pods.png)
 
-
+En g05-consola se ejecutó `minikube kubectl -- delete $(minikube kubectl -- get pods -o name | head -1)` seguido de get pods y date para comprobar la autorreparación del despliegue: al eliminarse g05-app-6b7969d6fc-dc484, el ReplicaSet lo reemplazó automáticamente por g05-app-6b7969d6fc-lpgzc. Se repitió el comando una segunda vez para verificar el comportamiento, eliminándose `g05-app-6b7969d6fc-h29rr` y creándose `g05-app-6b7969d6fc-fkvdd`, y finalmente se confirmó con `minikube kubectl -- get pods && date que los cuatro pods (fkvdd, lpgzc, vr7wc y x7lwp)` permanecían activos en estado `Running (1/1)`.
 
 ![Eliminación de un Pod y verificación de su recreación]({{ img }}eliminar_y_verificar_un_pod.png)
 
@@ -284,3 +279,4 @@ minikube kubectl -- get pods && date
 | Aviso de memoria al iniciar `minikube start` con 3 GB | Con 3072 MB de RAM Minikube advierte que queda poco margen para el sistema anfitrión. | Verificar que la salida finalice en `Done!` y el nodo pase a `Ready`; mantener `g05-grafica` apagada durante las pruebas si el host tiene 8 GB de RAM. |
 | Error `Liquid syntax error` al compilar en GitHub Pages | Jekyll interpretó las llaves dobles `{{.State.Status}}` del comando `docker inspect` como una etiqueta Liquid. | Rodear el bloque de código con `{% raw %}` y `{% endraw %}` para que GitHub Pages lo muestre tal cual. |
 | Demora (~30 s) al eliminar un Pod con `kubectl delete` | El proceso `sleep infinity` (PID 1) ignora la señal `SIGTERM` inicial hasta que expira el tiempo de gracia. | Esperar el cierre forzado de Kubernetes y confirmar el nuevo Pod con `minikube kubectl -- get pods`. |
+|Error con minikuber|El usar ssh desde la vm grafica debido a que los componentes del pc no soportan ambas VMS encendidas para el punto 5|cerrar la vm grafica y ejecutar comandos desde ssh del pc fisico con powershell|
