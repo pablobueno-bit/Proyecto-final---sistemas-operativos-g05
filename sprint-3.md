@@ -1,3 +1,5 @@
+{% assign img = '/sprint-3/img/' | relative_url %}
+
 [Inicio](index.html) · [Distribuciones](distribuciones/) · [Sprint 1](sprint-1.html) · [Sprint 2](sprint-2.html) · [Sprint 3](sprint-3.html) · [Comparativo](comparativo.html) · [Conclusiones](conclusiones.html) · [Declaración de IA](declaracion-ia.html)
 
 # Sprint 3 · Contenedores y Orquestación (Kubernetes)
@@ -22,9 +24,10 @@ nproc && free -h && df -h /var && docker ps && date
 echo "NN05-PJQ8" > ~/codigo_sprint3.txt && cat ~/codigo_sprint3.txt && date
 ```
 
-![Verificación de recursos y Docker en g05-consola](img/img3/01-preparar-recursos.png)
-![Código del sprint NN05-PJQ8 en g05-consola](img/img3/02-codigo-consola.png)
-![Código del sprint NN05-PJQ8 en g05-grafica](img/img3/03-codigo-grafica.png)
+![Conexión SSH y guardado del código en g05-consola]({{ img }}Shh%20y%20guardado%20del%20codigo%20sprin3%20en%20consola.png)
+![Código del sprint NN05-PJQ8 en g05-consola]({{ img }}cat_codigo_consola_por_ssh.png)
+![Salida en consola y guardado del código en g05-grafica]({{ img }}sal%20en%20consola%20y%20guardado%20de%20codigo%20sprint%203%20en%20grafica.png)
+![Código del sprint NN05-PJQ8 en g05-grafica]({{ img }}cat_codigo_grafica.png)
 
 ---
 
@@ -41,9 +44,8 @@ docker build -t pablo02340/g05-ubuntu:1.0 .
 docker images && date
 ```
 
-![Creación del Dockerfile](img/img3/04-dockerfile-creado.png)
-![Construcción de la imagen con docker build](img/img3/05-docker-build.png)
-![Listado de imágenes con docker images](img/img3/06-docker-images.png)
+![Carpeta dedicada y Dockerfile creado]({{ img }}carpeta%20decicada%20y%20Dockerfile%20creado.png)
+![Construcción de la imagen y verificación con docker images]({{ img }}crear%20imagen%20y%20verificacion.png)
 
 **Explicación:** Fijamos una etiqueta LTS (`ubuntu:24.04`) para asegurar reproducibilidad. Usar un usuario no administrador (`pablo`) reduce el riesgo de seguridad frente a ejecutar procesos como `root` dentro del contenedor, y agrupar los comandos en un solo `RUN` limpiando `/var/lib/apt/lists/*` disminuye el tamaño final de la imagen.
 
@@ -69,13 +71,11 @@ docker rm g05-contenedor && docker ps -a && date
 ```
 {% endraw %}
 
-![Ejecución con docker run y verificación de herramientas](img/img3/07-docker-run-herramientas.png)
-![Listado con docker ps e inicio con docker start](img/img3/08-docker-ps-start.png)
-![Acceso al contenedor activo con docker exec](img/img3/09-docker-exec-ubuntu.png)
-![Consulta de salida con docker logs](img/img3/10-docker-logs.png)
-![Inspección de metadatos con docker inspect](img/img3/11-docker-inspect.png)
-![Detención del contenedor con docker stop](img/img3/12-docker-stop.png)
-![Eliminación del contenedor con docker rm](img/img3/13-docker-rm.png)
+![Prueba de los 7 comandos obligatorios del contenedor]({{ img }}Probar%20los%207%20comandos%20obligatorios%20del%20contenedor.png)
+![Punto 3, comandos del 2 al 4]({{ img }}PUNTO%203%20del%202%20al%204%20de%20los%207%20comandos.png)
+![Inspección de metadatos con docker inspect]({{ img }}punto_3_inpeccionar_metadatos.png)
+![Inspección de metadatos con docker inspect (parte 2)]({{ img }}punto_3_inpeccionar_metadatos2.png)
+![Salida de docker inspect]({{ img }}punto_docker_inspec.png)
 
 **Explicación de cada comando:**
 - **`docker run`**: Crea e inicia un nuevo contenedor a partir de la imagen (`-it` abre una terminal interactiva).
@@ -105,9 +105,10 @@ docker images && date
 docker logout
 ```
 
-![Inicio de sesión y subida con docker push](img/img3/14-docker-login-push.png)
-![Repositorio público en Docker Hub con README](img/img3/15-dockerhub-publico.png)
-![Validación de docker rmi, docker pull y docker logout](img/img3/16-docker-rmi-pull-logout.png)
+![Creación del token de acceso]({{ img }}creaci%C3%B3n%20del%20token.png)
+![Evidencia del punto 4, Docker y etiqueta]({{ img }}evidencia_punto_4_docker_y_etiqueta.png)
+![Descarga y eliminación de la imagen de Docker]({{ img }}descargar_y_eliminar_dockerimagen.png)
+![Verificación pública del repositorio]({{ img }}verificaci%C3%B3n_publica_del_repo.png)
 
 **Explicación:** Publicar la imagen en un repositorio público permite que cualquier nodo —incluido nuestro clúster de Kubernetes— la descargue sin depender de archivos locales. Borrarla localmente con `rmi` y volverla a bajar con `pull` verifica que el artefacto remoto funciona de forma independiente.
 
@@ -123,9 +124,13 @@ minikube start --driver=docker
 minikube kubectl -- get nodes && df -h /var && docker system df && date
 ```
 
-![Verificación de instalación con minikube version](img/img3/17-minikube-version.png)
-![Arranque del clúster con minikube start](img/img3/18-minikube-start.png)
-![Estado del nodo Minikube y espacio en disco](img/img3/19-k8s-get-nodes-df.png)
+![Instalación de Kubernetes y Minikube]({{ img }}instalaci%C3%B3n%20de%20kuber.png)
+![Arranque del clúster con minikube start (driver 1)]({{ img }}minikube_start_driver1.png)
+![Arranque del clúster con minikube start (driver 2)]({{ img }}minikube_star_driver2.png)
+![Variables de Minikube]({{ img }}minikube_var.png)
+![Estado del nodo Minikube y variables]({{ img }}minikube_get_nodes_y_var.png)
+![Conexión SSH desde PowerShell y minikube start]({{ img }}ssh_powershell_minikube_star.png)
+![Conexión SSH desde PowerShell y minikube start (parte 2)]({{ img }}ssh_powershell_minikube_star2.png)
 
 **Explicación:** En Minikube un único nodo virtual actúa simultáneamente como plano de control (`control-plane`) y nodo trabajador. Cuando `get nodes` reporta `Ready`, el clúster está listo para recibir manifiestos y programar Pods.
 
@@ -145,9 +150,9 @@ minikube kubectl -- exec -it NOMBRE_DEL_POD -- bash
 # Dentro del pod: whoami && id && git --version && gcc --version | head -n 1 && date && exit
 ```
 
-![Manifiesto g05-deployment.yaml](img/img3/20-k8s-deployment-yaml.png)
-![Aplicación del Deployment y 2 Pods en estado Running](img/img3/21-k8s-apply-pods.png)
-![Validación dentro del Pod con kubectl exec](img/img3/22-k8s-pod-exec.png)
+![Creación del YAML y revisión con cat]({{ img }}creacion_yaml_y_revisar_cat.png)
+![Creación del YAML con nano, minikube y kubectl]({{ img }}nano_crea_yaml_minikube_kubectl.png)
+![Ingreso al Pod y datos del Pod]({{ img }}ingresar_pod_ver_datos_de_pod.png)
 
 **Explicación:** Un **Pod** es la unidad mínima ejecutable en Kubernetes, mientras que un **Deployment** declara el estado deseado (imagen, comando y número de réplicas). Se agregó `sleep infinity` porque la imagen base no ejecuta un demonio persistente y, sin un proceso continuo, los Pods terminarían entrando en `CrashLoopBackOff`.
 
@@ -165,9 +170,7 @@ minikube kubectl -- delete $(minikube kubectl -- get pods -o name | head -1)
 minikube kubectl -- get pods && date
 ```
 
-![Escalado del Deployment a 4 réplicas](img/img3/23-k8s-scale-4.png)
-![Eliminación de un Pod y recreación automática](img/img3/24-k8s-delete-recreate.png)
-![Estado final con 4 Pods Running](img/img3/25-k8s-get-pods-final.png)
+<!-- Aquí van las capturas del escalado a 4 réplicas y del self-healing (no aparecían en tu lista de archivos) -->
 
 **Explicación:** El controlador **ReplicaSet** gestionado por el Deployment `g05-app` supervisa continuamente cuántos Pods coinciden con la etiqueta `app: g05-app`. Al borrar uno y quedar solo 3 frente a las 4 réplicas declaradas, el ReplicaSet crea inmediatamente un Pod nuevo (con otro sufijo aleatorio y menor `AGE`) para restaurar el estado deseado.
 
