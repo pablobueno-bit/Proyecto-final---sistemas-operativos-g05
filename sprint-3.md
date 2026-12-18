@@ -22,9 +22,9 @@ nproc && free -h && df -h /var && docker ps && date
 echo "NN05-PJQ8" > ~/codigo_sprint3.txt && cat ~/codigo_sprint3.txt && date
 ```
 
-![Verificación de recursos y Docker en g05-consola](img/img3/01-preparar-recursos.png)
-![Código del sprint NN05-PJQ8 en g05-consola](img/img3/02-codigo-consola.png)
-![Código del sprint NN05-PJQ8 en g05-grafica](img/img3/03-codigo-grafica.png)
+![Verificación de recursos y Docker en g05-consola](img/01-preparar-recursos.png)
+![Código del sprint NN05-PJQ8 en g05-consola](img/02-codigo-consola.png)
+![Código del sprint NN05-PJQ8 en g05-grafica](img/03-codigo-grafica.png)
 
 ---
 
@@ -41,9 +41,9 @@ docker build -t pablo02340/g05-ubuntu:1.0 .
 docker images && date
 ```
 
-![Creación del Dockerfile](img/img3/04-dockerfile-creado.png)
-![Construcción de la imagen con docker build](img/img3/05-docker-build.png)
-![Listado de imágenes con docker images](img/img3/06-docker-images.png)
+![Creación del Dockerfile](img/04-dockerfile-creado.png)
+![Construcción de la imagen con docker build](img/05-docker-build.png)
+![Listado de imágenes con docker images](img/06-docker-images.png)
 
 **Explicación:** Fijamos una etiqueta LTS (`ubuntu:24.04`) para asegurar reproducibilidad. Usar un usuario no administrador (`pablo`) reduce el riesgo de seguridad frente a ejecutar procesos como `root` dentro del contenedor, y agrupar los comandos en un solo `RUN` limpiando `/var/lib/apt/lists/*` disminuye el tamaño final de la imagen.
 
@@ -69,13 +69,13 @@ docker rm g05-contenedor && docker ps -a && date
 ```
 {% endraw %}
 
-![Ejecución con docker run y verificación de herramientas](img/img3/07-docker-run-herramientas.png)
-![Listado con docker ps e inicio con docker start](img/img3/08-docker-ps-start.png)
-![Acceso al contenedor activo con docker exec](img/img3/09-docker-exec-ubuntu.png)
-![Consulta de salida con docker logs](img/img3/10-docker-logs.png)
-![Inspección de metadatos con docker inspect](img/img3/11-docker-inspect.png)
-![Detención del contenedor con docker stop](img/img3/12-docker-stop.png)
-![Eliminación del contenedor con docker rm](img/img3/13-docker-rm.png)
+![Ejecución con docker run y verificación de herramientas](img/07-docker-run-herramientas.png)
+![Listado con docker ps e inicio con docker start](img/08-docker-ps-start.png)
+![Acceso al contenedor activo con docker exec](img/09-docker-exec-ubuntu.png)
+![Consulta de salida con docker logs](img/10-docker-logs.png)
+![Inspección de metadatos con docker inspect](img/11-docker-inspect.png)
+![Detención del contenedor con docker stop](img/12-docker-stop.png)
+![Eliminación del contenedor con docker rm](img/13-docker-rm.png)
 
 **Explicación de cada comando:**
 - **`docker run`**: Crea e inicia un nuevo contenedor a partir de la imagen (`-it` abre una terminal interactiva).
@@ -105,9 +105,9 @@ docker images && date
 docker logout
 ```
 
-![Inicio de sesión y subida con docker push](img/img3/14-docker-login-push.png)
-![Repositorio público en Docker Hub con README](img/img3/15-dockerhub-publico.png)
-![Validación de docker rmi, docker pull y docker logout](img/img3/16-docker-rmi-pull-logout.png)
+![Inicio de sesión y subida con docker push](img/14-docker-login-push.png)
+![Repositorio público en Docker Hub con README](img/15-dockerhub-publico.png)
+![Validación de docker rmi, docker pull y docker logout](img/16-docker-rmi-pull-logout.png)
 
 **Explicación:** Publicar la imagen en un repositorio público permite que cualquier nodo —incluido nuestro clúster de Kubernetes— la descargue sin depender de archivos locales. Borrarla localmente con `rmi` y volverla a bajar con `pull` verifica que el artefacto remoto funciona de forma independiente.
 
@@ -123,9 +123,9 @@ minikube start --driver=docker
 minikube kubectl -- get nodes && df -h /var && docker system df && date
 ```
 
-![Verificación de instalación con minikube version](img/img3/17-minikube-version.png)
-![Arranque del clúster con minikube start](img/img3/18-minikube-start.png)
-![Estado del nodo Minikube y espacio en disco](img/img3/19-k8s-get-nodes-df.png)
+![Verificación de instalación con minikube version](img/17-minikube-version.png)
+![Arranque del clúster con minikube start](img/18-minikube-start.png)
+![Estado del nodo Minikube y espacio en disco](img/19-k8s-get-nodes-df.png)
 
 **Explicación:** En Minikube un único nodo virtual actúa simultáneamente como plano de control (`control-plane`) y nodo trabajador. Cuando `get nodes` reporta `Ready`, el clúster está listo para recibir manifiestos y programar Pods.
 
@@ -145,9 +145,9 @@ minikube kubectl -- exec -it NOMBRE_DEL_POD -- bash
 # Dentro del pod: whoami && id && git --version && gcc --version | head -n 1 && date && exit
 ```
 
-![Manifiesto g05-deployment.yaml](img/img3/20-k8s-deployment-yaml.png)
-![Aplicación del Deployment y 2 Pods en estado Running](img/img3/21-k8s-apply-pods.png)
-![Validación dentro del Pod con kubectl exec](img/img3/22-k8s-pod-exec.png)
+![Manifiesto g05-deployment.yaml](img/20-k8s-deployment-yaml.png)
+![Aplicación del Deployment y 2 Pods en estado Running](img/21-k8s-apply-pods.png)
+![Validación dentro del Pod con kubectl exec](img/22-k8s-pod-exec.png)
 
 **Explicación:** Un **Pod** es la unidad mínima ejecutable en Kubernetes, mientras que un **Deployment** declara el estado deseado (imagen, comando y número de réplicas). Se agregó `sleep infinity` porque la imagen base no ejecuta un demonio persistente y, sin un proceso continuo, los Pods terminarían entrando en `CrashLoopBackOff`.
 
@@ -165,9 +165,9 @@ minikube kubectl -- delete $(minikube kubectl -- get pods -o name | head -1)
 minikube kubectl -- get pods && date
 ```
 
-![Escalado del Deployment a 4 réplicas](img/img3/23-k8s-scale-4.png)
-![Eliminación de un Pod y recreación automática](img/img3/24-k8s-delete-recreate.png)
-![Estado final con 4 Pods Running](img/img3/25-k8s-get-pods-final.png)
+![Escalado del Deployment a 4 réplicas](img/23-k8s-scale-4.png)
+![Eliminación de un Pod y recreación automática](img/24-k8s-delete-recreate.png)
+![Estado final con 4 Pods Running](img/25-k8s-get-pods-final.png)
 
 **Explicación:** El controlador **ReplicaSet** gestionado por el Deployment `g05-app` supervisa continuamente cuántos Pods coinciden con la etiqueta `app: g05-app`. Al borrar uno y quedar solo 3 frente a las 4 réplicas declaradas, el ReplicaSet crea inmediatamente un Pod nuevo (con otro sufijo aleatorio y menor `AGE`) para restaurar el estado deseado.
 
