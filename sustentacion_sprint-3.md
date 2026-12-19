@@ -14,21 +14,21 @@ Para mayor claridad y respaldo, se incluyen **dos versiones del video**: una gra
 
 ## Evidencias y comandos indicados
 
-![Comandos de la sustentación 1](sprint-2/img/sprint-2/img/Docker/comandos_1.jpg)
+![Comandos de la sustentación 1](sprint-2/img/sprint-2/img/docker/comandos_1.jpg)
 
-![Comandos de la sustentación 2](sprint-2/img/sprint-2/img/Docker/comandos_2.jpg)
+![Comandos de la sustentación 2](sprint-2/img/sprint-2/img/docker/comandos_2.jpg)
 
-![Comandos de la sustentación 3](sprint-2/img/sprint-2/img/Docker/comandos_3.jpg)
+![Comandos de la sustentación 3](sprint-2/img/sprint-2/img/docker/comandos_3.jpg)
 
-![Comandos de la sustentación 4](sprint-2/img/sprint-2/img/Docker/comandos_4.jpg)
+![Comandos de la sustentación 4](sprint-2/img/sprint-2/img/docker/comandos_4.jpg)
 
-![Comandos de la sustentación 5](sprint-2/img/sprint-2/img/Docker/comandos_5.jpg)
+![Comandos de la sustentación 5](sprint-2/img/sprint-2/img/docker/comandos_5.jpg)
 
-![Comandos de la sustentación 6](sprint-2/img/sprint-2/img/Docker/comandos_6.jpg)
+![Comandos de la sustentación 6](sprint-2/img/sprint-2/img/docker/comandos_6.jpg)
 
-![Comandos de la sustentación 7](sprint-2/img/sprint-2/img/Docker/comandos_7.jpg)
+![Comandos de la sustentación 7](sprint-2/img/sprint-2/img/docker/comandos_7.jpg)
 
-![Comandos de la sustentación 8](sprint-2/img/sprint-2/img/Docker/comandos_8.jpg)
+![Comandos de la sustentación 8](sprint-2/img/sprint-2/img/docker/comandos_8.jpg)
 
 ---
 
