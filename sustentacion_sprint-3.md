@@ -47,4 +47,5 @@ Grabación continua de principio a fin mostrando las máquinas virtuales activas
 
 [Ver video YouTube](https://www.youtube.com/watch?v=MWVoPhnwe-Y)
 
+
 Declaración de honestidad y proceso de la sustentación: se realizaron la mayoría de comandos exactamente iguales a como se nos indico por parte del docente pero en la parte de minikube se presento el problema de los CPU bloqueados y que algunos comandos no se podían ejecutar directamente con kubectl, requiriendo buscar la solución que fue usar los mismos que se usaron en el sprint 3, osea iniciar los comandos con `minikube kubectl`. todo se realizo en una sola toma, solo haciendo saltos de tiempo para quitar partes donde se bloqueaba la consola por el CPU bloqueado o la carga de encendido de ambas VMS para  reducir tiempo innecesario del vide, lo demás fue el uso de cámara rápida para optimizar el tiempo que dura la sustentación.
