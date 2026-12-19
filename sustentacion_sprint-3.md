@@ -12,13 +12,16 @@ Para facilitar la revisión y garantizar transparencia en la ejecución, se incl
 
 ---
 
-## Indicaciones y comandos solicitados
+## Evidencias e indicaciones de la sustentación
 
-A continuación se adjuntan las capturas con los puntos y comandos indicados por el profesor para esta sustentación:
-
-![Indicaciones y comandos de la sustentación - Parte 1](img/img3/sustentacion-1.png)
-
-![Indicaciones y comandos de la sustentación - Parte 2](img/img3/sustentacion-2.png)
+![Comandos de la sustentación 1](img/img3/comandos_1.png)
+![Comandos de la sustentación 2](img/img3/comandos_2.png)
+![Comandos de la sustentación 3](img/img3/comandos_3.png)
+![Comandos de la sustentación 4](img/img3/comandos_4.png)
+![Comandos de la sustentación 5](img/img3/comandos_5.png)
+![Comandos de la sustentación 6](img/img3/comandos_6.png)
+![Comandos de la sustentación 7](img/img3/comandos_7.png)
+![Comandos de la sustentación 8](img/img3/comandos_8.png)
 
 ---
 
