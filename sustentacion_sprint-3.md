@@ -34,15 +34,13 @@ Para mayor claridad y respaldo, se incluyen **dos versiones del video**: una gra
 
 Grabación continua de principio a fin mostrando las máquinas virtuales activas y la ejecución directa de los comandos sin ediciones en la salida de los comandos ( solo se realizo cámara rápida o saltos en partes que duraban mucho tiempo tal y como nos indico el docente). 
 
-<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:100%;">
-  <iframe
-    style="position:absolute; top:0; left:0; width:100%; height:100%;"
-    src="https://youtu.be/MWVoPhnwe-Y?si=sgfIdsELHnESbloC"
-    title="Sustentación Sprint 3 - Grupo 5 (Sin cortes)"
-    frameborder="0"
-    loading="lazy"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
+  <iframe 
+    src="https://www.youtube.com/embed/MWVoPhnwe-Y" 
+    title="Reproductor de video de YouTube"
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+    referrerpolicy="strict-origin-when-cross-origin" 
     allowfullscreen>
   </iframe>
 </div>
