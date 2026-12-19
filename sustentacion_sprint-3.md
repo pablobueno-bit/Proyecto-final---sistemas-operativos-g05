@@ -1,5 +1,3 @@
-{% assign img = '/sprint-2/img/sprint-2/img/Docker/' | relative_url %}
-
 [Inicio](index.html) · [Distribuciones](distribuciones/) · [Sprint 1](sprint-1.html) · [Sprint 2](sprint-2.html) · [Sprint 3](sprint-3.html) · [Sustentación Sprint 3](sustentacion_sprint-3.html) · [Comparativo](comparativo.html) · [Conclusiones](conclusiones.html) · [Declaración de IA](declaracion-ia.html)
 
 # Sustentación · Sprint 3
@@ -16,21 +14,21 @@ Para mayor claridad y respaldo, se incluyen **dos versiones del video**: una gra
 
 ## Evidencias y comandos indicados
 
-![Comandos de la sustentación 1]({{ img }}comandos_1.jpg)
+![Comandos de la sustentación 1](sprint-2/img/sprint-2/img/Docker/comandos_1.jpg)
 
-![Comandos de la sustentación 2]({{ img }}comandos_2.jpg)
+![Comandos de la sustentación 2](sprint-2/img/sprint-2/img/Docker/comandos_2.jpg)
 
-![Comandos de la sustentación 3]({{ img }}comandos_3.jpg)
+![Comandos de la sustentación 3](sprint-2/img/sprint-2/img/Docker/comandos_3.jpg)
 
-![Comandos de la sustentación 4]({{ img }}comandos_4.jpg)
+![Comandos de la sustentación 4](sprint-2/img/sprint-2/img/Docker/comandos_4.jpg)
 
-![Comandos de la sustentación 5]({{ img }}comandos_5.jpg)
+![Comandos de la sustentación 5](sprint-2/img/sprint-2/img/Docker/comandos_5.jpg)
 
-![Comandos de la sustentación 6]({{ img }}comandos_6.jpg)
+![Comandos de la sustentación 6](sprint-2/img/sprint-2/img/Docker/comandos_6.jpg)
 
-![Comandos de la sustentación 7]({{ img }}comandos_7.jpg)
+![Comandos de la sustentación 7](sprint-2/img/sprint-2/img/Docker/comandos_7.jpg)
 
-![Comandos de la sustentación 8]({{ img }}comandos_8.jpg)
+![Comandos de la sustentación 8](sprint-2/img/sprint-2/img/Docker/comandos_8.jpg)
 
 ---
 
