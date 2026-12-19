@@ -47,6 +47,6 @@ Grabación continua de principio a fin mostrando las máquinas virtuales activas
   </iframe>
 </div>
 
-[Ver video sin cortes en YouTube](https://www.youtube.com/watch?v=ID_VIDEO_SIN_CORTES)
+[Ver video sin cortes en YouTube](https://www.youtube.com/watch?v=MWVoPhnwe-Y)
 
 
