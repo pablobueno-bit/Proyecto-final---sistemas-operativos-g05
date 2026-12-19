@@ -1,3 +1,5 @@
+{% assign img = '/sprint-3/img/' | relative_url %}
+
 [Inicio](index.html) · [Distribuciones](distribuciones/) · [Sprint 1](sprint-1.html) · [Sprint 2](sprint-2.html) · [Sprint 3](sprint-3.html) · [Sustentación Sprint 3](sustentacion_sprint-3.html) · [Comparativo](comparativo.html) · [Conclusiones](conclusiones.html) · [Declaración de IA](declaracion-ia.html)
 
 # Sustentación · Sprint 3
@@ -6,22 +8,29 @@
 
 ## Descripción de la sustentación
 
-En este apartado se presenta la sustentación práctica del Sprint 3 realizada por **Pablo**, en la que recorre el funcionamiento de las máquinas virtuales del Grupo 5 (`g05-consola` y `g05-grafica`) y ejecuta en vivo los comandos y verificaciones solicitados por el profesor.
+En este apartado se presenta la sustentación práctica del Sprint 3 realizada por **Pablo**, en la que explica el funcionamiento de las máquinas virtuales del Grupo 5 (`g05-consola` y `g05-grafica`) ejecutando los comandos y verificaciones indicados por el profesor.
 
-Para facilitar la revisión y garantizar transparencia en la ejecución, se incluyen **dos versiones del video**: una grabación **completa sin cortes** como evidencia continua del entorno y otra organizada **por clips** enfocada en cada comando.
+Para mayor claridad y respaldo, se incluyen **dos versiones del video**: una grabación **completa sin cortes** y otra organizada **por clips** enfocada en cada comando.
 
 ---
 
-## Evidencias e indicaciones de la sustentación
+## Evidencias y comandos indicados
 
-![Comandos de la sustentación 1](img/img3/comandos_1.png)
-![Comandos de la sustentación 2](img/img3/comandos_2.png)
-![Comandos de la sustentación 3](img/img3/comandos_3.png)
-![Comandos de la sustentación 4](img/img3/comandos_4.png)
-![Comandos de la sustentación 5](img/img3/comandos_5.png)
-![Comandos de la sustentación 6](img/img3/comandos_6.png)
-![Comandos de la sustentación 7](img/img3/comandos_7.png)
-![Comandos de la sustentación 8](img/img3/comandos_8.png)
+![Comandos de la sustentación 1]({{ img }}comandos_1.png)
+
+![Comandos de la sustentación 2]({{ img }}comandos_2.png)
+
+![Comandos de la sustentación 3]({{ img }}comandos_3.png)
+
+![Comandos de la sustentación 4]({{ img }}comandos_4.png)
+
+![Comandos de la sustentación 5]({{ img }}comandos_5.png)
+
+![Comandos de la sustentación 6]({{ img }}comandos_6.png)
+
+![Comandos de la sustentación 7]({{ img }}comandos_7.png)
+
+![Comandos de la sustentación 8]({{ img }}comandos_8.png)
 
 ---
 
@@ -31,16 +40,36 @@ Para facilitar la revisión y garantizar transparencia en la ejecución, se incl
 
 Grabación continua de principio a fin mostrando las máquinas virtuales activas y la ejecución directa de los comandos sin ediciones.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ID_VIDEO_SIN_CORTES"
- title="Sustentación Sprint 3 - Grupo 5 (Sin cortes)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:100%;">
+  <iframe
+    style="position:absolute; top:0; left:0; width:100%; height:100%;"
+    src="https://www.youtube.com/embed/ID_VIDEO_SIN_CORTES"
+    title="Sustentación Sprint 3 - Grupo 5 (Sin cortes)"
+    frameborder="0"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
+</div>
 
-[Ver video sin cortes en YouTube](https://youtu.be/ID_VIDEO_SIN_CORTES)
+[Ver video sin cortes en YouTube](https://www.youtube.com/watch?v=ID_VIDEO_SIN_CORTES)
 
 ### 2. Video por clips (comandos paso a paso)
 
-Versión dividida por bloques para consultar de forma más rápida y clara cada comando explicado por Pablo.
+Versión organizada por bloques para consultar de forma rápida cada comando explicado por Pablo.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ID_VIDEO_CLIPS"
- title="Sustentación Sprint 3 - Grupo 5 (Por clips)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:100%;">
+  <iframe
+    style="position:absolute; top:0; left:0; width:100%; height:100%;"
+    src="https://www.youtube.com/embed/ID_VIDEO_CLIPS"
+    title="Sustentación Sprint 3 - Grupo 5 (Por clips)"
+    frameborder="0"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
+</div>
 
-[Ver video por clips en YouTube](https://youtu.be/ID_VIDEO_CLIPS)
+[Ver video por clips en YouTube](https://www.youtube.com/watch?v=ID_VIDEO_CLIPS)
