@@ -30,11 +30,9 @@ Para mayor claridad y respaldo, se incluyen **dos versiones del video**: una gra
 
 ---
 
-## Videos de la sustentación
+## Video de la sustentación
 
-### 1. Video completo (sin cortes)
-
-Grabación continua de principio a fin mostrando las máquinas virtuales activas y la ejecución directa de los comandos sin ediciones.
+Grabación continua de principio a fin mostrando las máquinas virtuales activas y la ejecución directa de los comandos sin ediciones en la salida de los comandos ( solo se realizo cámara rápida o saltos en partes que duraban mucho tiempo tal y como nos indico el docente). 
 
 <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:100%;">
   <iframe
@@ -51,21 +49,4 @@ Grabación continua de principio a fin mostrando las máquinas virtuales activas
 
 [Ver video sin cortes en YouTube](https://www.youtube.com/watch?v=ID_VIDEO_SIN_CORTES)
 
-### 2. Video por clips (comandos paso a paso)
 
-Versión organizada por bloques para consultar de forma rápida cada comando explicado por Pablo.
-
-<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:100%;">
-  <iframe
-    style="position:absolute; top:0; left:0; width:100%; height:100%;"
-    src="https://www.youtube.com/embed/ID_VIDEO_CLIPS"
-    title="Sustentación Sprint 3 - Grupo 5 (Por clips)"
-    frameborder="0"
-    loading="lazy"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen>
-  </iframe>
-</div>
-
-[Ver video por clips en YouTube](https://www.youtube.com/watch?v=ID_VIDEO_CLIPS)
