@@ -14,8 +14,6 @@ Para mayor claridad y respaldo, se incluyen **dos versiones del video**: una gra
 
 ## Evidencias y comandos indicados
 
-![Comandos de la sustentación 1](sprint-2/img/sprint-2/img/docker/comandos_1.jpg)
-
 ![Comandos de la sustentación 2](sprint-2/img/sprint-2/img/docker/comandos_2.jpg)
 
 ![Comandos de la sustentación 3](sprint-2/img/sprint-2/img/docker/comandos_3.jpg)
